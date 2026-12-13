@@ -23,8 +23,7 @@
       },
       "permissions": [
         "android.permission.CAMERA",
-        "android.permission.READ_MEDIA_IMAGES",
-        "android.permission.RECORD_AUDIO"
+        "android.permission.READ_MEDIA_IMAGES"
       ]
     },
     "web": {
@@ -37,7 +36,8 @@
         "expo-image-picker",
         {
           "photosPermission": "Fotoğraf seçmek için arşive erişim gerekir.",
-          "cameraPermission": "Fotoğraf çekmek için kamera gerekir."
+          "cameraPermission": "Fotoğraf çekmek için kamera gerekir.",
+          "microphonePermission": false
         }
       ],
       "expo-status-bar",
