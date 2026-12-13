@@ -1,0 +1,135 @@
+/* =========================================================================
+   Okul kimliği: canlı arka plan, sayfa çizimleri, mottolar, boş durum çizimi,
+   mevsim / özel gün temaları, hoş geldin. (Renkler kurumsal paletten; açık + koyu tema.)
+   ========================================================================= */
+:root {
+  --art-a: #17294f; --art-b: #9b1c31; --art-c: #fbe9ec; --art-d: #f6c95e;
+  --amb-1: rgba(155, 28, 49, .11); --amb-2: rgba(59, 130, 196, .11); --amb-3: rgba(246, 201, 94, .14);
+  --amb-line: #17294f; --amb-pat: .05;
+}
+:root[data-theme='dark'] {
+  --art-a: #c6d1e6; --art-b: #ff8a9a; --art-c: #22325a; --art-d: #f2c35b;
+  --amb-1: rgba(179, 38, 60, .20); --amb-2: rgba(60, 110, 200, .18); --amb-3: rgba(242, 195, 91, .08);
+  --amb-line: #c6d1e6; --amb-pat: .045;
+}
+/* Mevsim ve dönem tonları (çok hafif) */
+:root[data-donem='kis'] { --amb-2: rgba(80, 140, 220, .15); }
+:root[data-donem='sonbahar'] { --amb-3: rgba(225, 140, 60, .14); }
+:root[data-donem='ilkbahar'] { --amb-3: rgba(90, 180, 120, .13); }
+:root[data-donem='yaz'] { --amb-3: rgba(246, 201, 94, .2); }
+:root[data-ozel='sinav'] { --amb-1: rgba(59, 130, 196, .10); --amb-3: rgba(120, 170, 220, .10); }
+:root[data-ozel='milli'] { --amb-1: rgba(200, 16, 46, .16); --amb-2: rgba(200, 16, 46, .08); }
+:root[data-ozel='mezuniyet'] { --amb-3: rgba(246, 201, 94, .26); }
+/* 10 Kasım: sade, renksiz, hareketsiz */
+:root[data-ozel='ataturk'] .ambient { filter: grayscale(1); opacity: .7; }
+:root[data-ozel='ataturk'] .ambient__blob, :root[data-ozel='ataturk'] .art-twinkle { animation: none !important; }
+
+/* ---------------- Arka plan katmanı ---------------- */
+.ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+.ambient__blob {
+  position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%;
+  filter: blur(60px); will-change: transform; opacity: 1;
+}
+.ambient__blob--1 { left: -12vmax; top: -14vmax; background: radial-gradient(circle, var(--amb-1), transparent 65%); animation: drift1 38s ease-in-out infinite alternate; }
+.ambient__blob--2 { right: -14vmax; top: 18vh; background: radial-gradient(circle, var(--amb-2), transparent 65%); animation: drift2 46s ease-in-out infinite alternate; }
+.ambient__blob--3 { left: 22vw; bottom: -20vmax; background: radial-gradient(circle, var(--amb-3), transparent 65%); animation: drift3 52s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(8vw, 10vh) scale(1.1); } }
+@keyframes drift2 { to { transform: translate(-10vw, -6vh) scale(.92); } }
+@keyframes drift3 { to { transform: translate(-6vw, -12vh) scale(1.08); } }
+/* Okul motifli ince desen: kubbe ve minareler, kitap, kep, atom, yıldız (orijinal çizim) */
+.ambient__pattern {
+  position: absolute; inset: 0; opacity: var(--amb-pat); background-color: var(--amb-line);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 72V60a14 14 0 0 1 28 0v12M14 72V46l2-6 2 6v26M54 72V46l2-6 2 6v26M10 72h52M36 46v-6'/%3E%3Cpath d='M130 56c8-4 17-4 25 1 8-5 17-5 25-1V30c-8-4-17-4-25 1-8-5-17-5-25-1zM155 31v26'/%3E%3Cpath d='M30 160l26-10 26 10-26 10zM42 165v10c8 5 20 5 28 0v-10M82 160v14'/%3E%3Cellipse cx='176' cy='170' rx='20' ry='7'/%3E%3Cellipse cx='176' cy='170' rx='20' ry='7' transform='rotate(60 176 170)'/%3E%3Cellipse cx='176' cy='170' rx='20' ry='7' transform='rotate(-60 176 170)'/%3E%3Cpath d='M110 112l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM214 98l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 72V60a14 14 0 0 1 28 0v12M14 72V46l2-6 2 6v26M54 72V46l2-6 2 6v26M10 72h52M36 46v-6'/%3E%3Cpath d='M130 56c8-4 17-4 25 1 8-5 17-5 25-1V30c-8-4-17-4-25 1-8-5-17-5-25-1zM155 31v26'/%3E%3Cpath d='M30 160l26-10 26 10-26 10zM42 165v10c8 5 20 5 28 0v-10M82 160v14'/%3E%3Cellipse cx='176' cy='170' rx='20' ry='7'/%3E%3Cellipse cx='176' cy='170' rx='20' ry='7' transform='rotate(60 176 170)'/%3E%3Cellipse cx='176' cy='170' rx='20' ry='7' transform='rotate(-60 176 170)'/%3E%3Cpath d='M110 112l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM214 98l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 240px 240px; mask-size: 240px 240px;
+}
+/* Kış: birkaç yavaş kar tanesi */
+.ambient__snow span {
+  position: absolute; top: -12px; left: calc(var(--i) * 8.3% + 2%); width: 6px; height: 6px; border-radius: 50%;
+  background: var(--amb-line); opacity: .12; will-change: transform;
+  animation: snowFall calc(18s + var(--i) * 1.7s) linear infinite; animation-delay: calc(var(--i) * -2.3s);
+}
+.ambient__snow span:nth-child(3n) { width: 4px; height: 4px; }
+@keyframes snowFall { to { transform: translate3d(calc((var(--i) - 6) * 6px), 105vh, 0); } }
+
+/* ---------------- Sayfa çizimleri ---------------- */
+.page-art { position: absolute; right: 18px; bottom: 10px; width: clamp(150px, 18vw, 230px); pointer-events: none; z-index: 0; }
+.page-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.page-art--dark { --art-a: rgba(255, 255, 255, .9); --art-b: #f6c95e; --art-c: rgba(255, 255, 255, .12); --art-d: #e1435f; }
+.events-hero, .clubs-hero, .explore__head, .page-head, .people__head, .settings__head, .tagpage__head { position: relative; }
+.events-hero > :not(.page-art), .clubs-hero > :not(.page-art) { position: relative; z-index: 1; }
+.events-hero .page-art { top: 22px; bottom: auto; width: clamp(170px, 20vw, 250px); }
+.clubs-hero { overflow: hidden; }
+.clubs-hero .page-art { right: 22px; bottom: 50%; transform: translateY(50%); }
+.explore__head .page-art, .page-head .page-art, .people__head .page-art { right: 0; bottom: -6px; width: clamp(130px, 16vw, 190px); opacity: .95; }
+.settings__head .page-art { position: absolute; right: 0; top: -10px; width: 120px; opacity: .9; }
+.page-art--corner { right: 160px; width: 110px; bottom: -4px; opacity: .55; }
+.page-art--center { position: static; width: min(240px, 70%); margin: 0 auto 6px; }
+/* Metin çizimin altında kalmasın */
+@media (min-width: 900px) {
+  .clubs-hero > h1, .clubs-hero > p { max-width: calc(100% - 260px); }
+  .events-hero__content { max-width: calc(100% - 270px); }
+  .explore__head:has(.page-art) > div, .page-head:has(> .page-art), .people__head:has(> .page-art) { padding-right: 210px; }
+}
+@media (max-width: 899px) {
+  .page-art:not(.page-art--center) { opacity: .18; width: 150px; right: 6px; }
+  .events-hero .page-art, .clubs-hero .page-art { opacity: .28; }
+}
+@media (max-width: 560px) { .page-art:not(.page-art--center) { display: none; } }
+
+/* Çizim içi hafif hareketler */
+.art-float { animation: artFloat 6s ease-in-out infinite; }
+.art-twinkle { animation: artTwinkle 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.art-rocket { animation: artRocket 5s ease-in-out infinite; }
+.art-plane { animation: artPlane 6s ease-in-out infinite; }
+.art-sway { animation: artSway 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
+.art-bell { animation: artBell 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
+.art-tilt { animation: artSway 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+.art-bird { animation: artFloat 4s ease-in-out infinite reverse; }
+@keyframes artFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes artTwinkle { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.1); } }
+@keyframes artRocket { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(4px, -5px); } }
+@keyframes artPlane { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(-6px, 4px) rotate(-4deg); } }
+@keyframes artSway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes artBell { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(9deg); } 84% { transform: rotate(-7deg); } 92% { transform: rotate(4deg); } }
+
+/* Mottolar */
+.page-motto { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; font-size: 13px; font-weight: 700; font-style: italic; letter-spacing: .01em; color: var(--accent-ink); }
+.page-motto--dark { color: #f6c95e; }
+.events-hero .page-motto { margin-top: 10px; }
+
+/* ---------------- Boş durumlar: hafif kampüs çizimi ---------------- */
+.empty { position: relative; overflow: hidden; }
+.empty::after {
+  content: ''; position: absolute; left: 50%; bottom: -6px; width: min(360px, 90%); height: 64px; transform: translateX(-50%);
+  background-color: var(--art-a); opacity: .07; pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 64' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 62h360M40 62V44a20 20 0 0 1 40 0v18M30 62V28l3-8 3 8v34M84 62V28l3-8 3 8v34M60 24v-8M150 62V34h70v28M146 36l39-18 39 18M160 42v16M174 42v16M188 42v16M202 42v16M240 62c10-12 20-12 30 0s20 12 30 0 20-12 30 0 20 12 30 0'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 64' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 62h360M40 62V44a20 20 0 0 1 40 0v18M30 62V28l3-8 3 8v34M84 62V28l3-8 3 8v34M60 24v-8M150 62V34h70v28M146 36l39-18 39 18M160 42v16M174 42v16M188 42v16M202 42v16M240 62c10-12 20-12 30 0s20 12 30 0 20-12 30 0 20 12 30 0'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.empty > * { position: relative; z-index: 1; }
+.empty__icon { animation: artFloat 5s ease-in-out infinite; }
+
+/* Profil kapağı yoksa: kampüs silüeti */
+.pf-cover--fallback::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 70%; background-color: #fff; opacity: .16;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 64' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 62h360M40 62V44a20 20 0 0 1 40 0v18M30 62V28l3-8 3 8v34M84 62V28l3-8 3 8v34M60 24v-8M150 62V34h70v28M146 36l39-18 39 18M160 42v16M174 42v16M188 42v16M202 42v16M240 62c10-12 20-12 30 0s20 12 30 0 20-12 30 0 20 12 30 0'/%3E%3C/svg%3E") right bottom / auto 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 64' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 62h360M40 62V44a20 20 0 0 1 40 0v18M30 62V28l3-8 3 8v34M84 62V28l3-8 3 8v34M60 24v-8M150 62V34h70v28M146 36l39-18 39 18M160 42v16M174 42v16M188 42v16M202 42v16M240 62c10-12 20-12 30 0s20 12 30 0 20-12 30 0 20 12 30 0'/%3E%3C/svg%3E") right bottom / auto 100% no-repeat;
+}
+
+/* ---------------- Hoş geldin ---------------- */
+.welcome-burst { position: fixed; inset: 0; z-index: 3500; display: grid; place-items: center; padding: 20px; background: rgba(10, 16, 30, .28); animation: softIn .3s ease-out both; cursor: pointer; }
+.welcome-burst__card {
+  display: grid; justify-items: center; gap: 8px; max-width: 360px; padding: 26px 26px 22px; text-align: center;
+  border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+  animation: welcomeIn .55s cubic-bezier(.2, .9, .3, 1.25) both;
+}
+.welcome-burst__logo { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 22px; background: linear-gradient(135deg, var(--navy-700), var(--blue-600)); box-shadow: 0 10px 24px rgba(155, 28, 49, .3); animation: artFloat 3s ease-in-out infinite; }
+.welcome-burst__card strong { font-size: 20px; color: var(--ink); }
+.welcome-burst__card p { font-size: 14px; color: var(--text-soft); line-height: 1.5; }
+@keyframes welcomeIn { from { opacity: 0; transform: translateY(16px) scale(.92); } to { opacity: 1; transform: none; } }
+
+/* ---------------- Hareketi azalt ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ambient__blob, .ambient__snow, .art-float, .art-twinkle, .art-rocket, .art-plane, .art-sway, .art-bell, .art-tilt, .art-bird, .empty__icon, .welcome-burst__logo { animation: none !important; }
+  .ambient__snow { display: none; }
+}

@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "İNFSMVÜ",
+    "slug": "infsmvu",
+    "scheme": "infsmvu",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "tr.edu.fsm.infsmvu",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Gönderi ve profil fotoğrafı çekmek için kamera gerekir.",
+        "NSPhotoLibraryUsageDescription": "Gönderi ve profil fotoğrafı seçmek için fotoğraf arşivi gerekir."
+      }
+    },
+    "android": {
+      "package": "tr.edu.fsm.infsmvu",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0c1730"
+      },
+      "permissions": [
+        "CAMERA",
+        "READ_MEDIA_IMAGES"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Fotoğraf seçmek için arşive erişim gerekir.",
+          "cameraPermission": "Fotoğraf çekmek için kamera gerekir."
+        }
+      ],
+      "expo-status-bar",
+      "expo-video",
+      "expo-image",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/logo.png",
+          "backgroundColor": "#0c1730",
+          "imageWidth": 200
+        }
+      ],
+      "expo-sharing",
+      "@react-native-community/datetimepicker"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

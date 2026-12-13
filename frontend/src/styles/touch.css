@@ -1,0 +1,55 @@
+/* =========================================================================
+   Dokunmatik cihazlar: rahat dokunma alanları (en az ~44px), güvenli alan (çentik / alt çubuk)
+   Görünüm aynı kalır; küçük simgelerin çevresine görünmez dokunma alanı eklenir.
+   ========================================================================= */
+@media (pointer: coarse) {
+  /* Görünmez genişletilmiş dokunma alanı (yerleşimi değiştirmez) */
+  .topbar .icon-btn, .user-menu__trigger, .spost__tagbtn, .cmp__rm, .cmp__handle, .hl-row__edit,
+  .pf-avatar__cam, .sugg__x, .pcar__nav, .mchip__x, .term-banner__x, .onb__x, .pp__chips button {
+    position: relative;
+  }
+  .topbar .icon-btn::after, .user-menu__trigger::after, .spost__tagbtn::after, .cmp__rm::after, .cmp__handle::after,
+  .hl-row__edit::after, .pf-avatar__cam::after, .sugg__x::after, .pcar__nav::after, .mchip__x::after, .pp__chips button::after {
+    content: ''; position: absolute; inset: -8px;
+  }
+  .topbar .icon-btn::after { inset: -6px -6px; }
+  .topbar__brand { min-height: 44px; display: inline-flex; align-items: center; }
+
+  /* Çipler ve küçük düğmeler: en az 40px yükseklik */
+  .chip, .quicklink-chip, .filter-chip, .skill-nav__crumb, .composer__chip, .tabs__item, .rx-tabs button,
+  .people__filters .chip, .cmp__loc-chips .chip, .pf-addchips .chip, .open-to__chips .chip {
+    min-height: 40px; display: inline-flex; align-items: center;
+  }
+  .seg button { height: 40px; width: 44px; }
+  .stars__btn { min-width: 40px; min-height: 40px; }
+  .tag { min-height: 34px; display: inline-flex; align-items: center; }
+  .pstats__likes--btn, .pstats__comments { min-height: 40px; padding-inline: 6px; }
+  .pf-mutual { min-height: 40px; }
+  .pf-id__links a { min-height: 36px; }
+  .spost__more { width: 44px; height: 44px; }
+  .action-btn { min-height: 44px; }
+  /* Karusel noktaları: görünüm aynı, aralarına dokunma payı */
+  .pcar__dots { gap: 8px; }
+  .pcar__dot { position: relative; }
+  .pcar__dot::after { content: ''; position: absolute; inset: -10px -5px; }
+  .tag { min-height: 36px; }
+  .term-banner__link { min-height: 40px; display: inline-flex; align-items: center; }
+  .reel__who { min-height: 40px; }
+  .check-inline { min-height: 40px; display: inline-flex; align-items: center; gap: 8px; }
+  .comment__act { min-height: 36px; padding-inline: 4px; }
+  .comment__like { width: 40px; height: 40px; }
+  main .icon-btn:not(.spost__more) { min-width: 40px; min-height: 40px; }
+  .pcar__dot::after { inset: -14px -6px; }
+  .post-card__meta > a, .film__link { min-height: 36px; display: inline-flex; align-items: center; }
+  /* Onay kutuları büyük */
+  input[type='checkbox']:not([role='switch']), input[type='radio'] { min-width: 20px; min-height: 20px; }
+}
+
+/* Çentik / alt çubuk: mevcut kurallar (bottom-nav safe-area) korunur. */
+/* Telefon yatay: üst çubuk ve alt çubuk daha alçak, içerik ekrana sığar */
+@media (max-height: 480px) and (orientation: landscape) and (pointer: coarse) {
+  .feed-welcome--media { min-height: 0; }
+  .feed-welcome__inner { padding-top: 14px; padding-bottom: 14px; }
+  .reel__frame { height: 100%; border-radius: 0; }
+  .ig-sheet { max-height: calc(100dvh - 16px); }
+}

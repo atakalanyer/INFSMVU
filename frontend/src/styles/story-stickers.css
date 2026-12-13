@@ -1,0 +1,102 @@
+/* =========================================================================
+   Hikâye çıkartmaları (editör + izleyici). Yalnız hikâye kapsamı: .sol, .so, .stk, .sdraw
+   Boyutlar çerçeveye göre ölçeklenir: --s = çerçeve genişliğinin yüzdesi (cqw).
+   Tema ne olursa olsun çıkartmalar sabit renklidir (fotoğrafın üstünde durur).
+   ========================================================================= */
+.sol .sdraw { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; display: block; }
+.sol .so { z-index: 1; }
+.sol .so--stk { font-size: calc(var(--s, 4) * 1cqw); line-height: 1.2; max-width: none; white-space: normal; text-shadow: none; }
+
+/* Yazı: hizalama, vurgulu zemin, yeni yazı tipleri */
+.sol .so--a-left { text-align: left; }
+.sol .so--a-right { text-align: right; }
+.sol .so--bg-color { padding: .22em .5em; border-radius: .4em; text-shadow: none; }
+.sol .so--f-hand { font-family: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', 'Chalkboard SE', cursive; font-weight: 700; }
+.sol .so--f-neon { font-family: 'Trebuchet MS', 'Arial Rounded MT Bold', system-ui, sans-serif; font-weight: 800; letter-spacing: .02em; text-shadow: 0 0 .12em currentColor, 0 0 .4em currentColor, 0 0 .02em #fff; }
+.sol .so--bg-dark.so--f-neon, .sol .so--bg-light.so--f-neon, .sol .so--bg-color.so--f-neon { text-shadow: none; }
+.sol.is-texting .so:not(.is-sel) { opacity: .35; }
+
+/* Konum */
+.sol .so--location { display: inline-flex; align-items: center; gap: .3em; padding: .4em .8em; border-radius: .55em; background: #fff; color: #7a1226; font-weight: 800; font-size: calc(var(--s, 4.4) * 1cqw); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+.sol .so--location svg { width: 1.05em; height: 1.05em; flex: none; }
+
+/* Hizalama kılavuzu */
+.sol__guide { position: absolute; z-index: 0; pointer-events: none; background: #f6c95e; box-shadow: 0 0 0 .5px rgba(0,0,0,.35); }
+.sol__guide--v { top: 0; bottom: 0; left: 50%; width: 1.5px; transform: translateX(-50%); }
+.sol__guide--h { left: 0; right: 0; top: 50%; height: 1.5px; transform: translateY(-50%); }
+
+/* Ortak kart */
+.stk { display: grid; gap: .5em; width: 15em; padding: .8em; border-radius: .9em; background: #fff; color: #111827; box-shadow: 0 .25em 1em rgba(0,0,0,.28); text-align: center; font-family: inherit; }
+.stk__q { font-weight: 800; font-size: 1.05em; line-height: 1.25; overflow-wrap: anywhere; }
+.stk__meta { display: block; color: #4b5563; font-size: .72em; font-weight: 600; }
+.so.is-edit .stk button { pointer-events: none; }
+
+/* Anket */
+.stk__opts { display: grid; grid-template-columns: 1fr 1fr; gap: .4em; }
+.stk__opt { position: relative; display: grid; place-items: center; gap: .1em; min-height: 2.6em; padding: .35em .4em; border: 0; border-radius: .6em; background: #f1f5f9; color: #111827; font: inherit; font-weight: 800; font-size: .95em; overflow: hidden; cursor: pointer; overflow-wrap: anywhere; }
+.stk__opt:not(:disabled):hover { background: #e2e8f0; }
+.stk__opt:disabled { cursor: default; opacity: 1; }
+.stk__opt > i { position: absolute; left: 0; top: 0; bottom: 0; background: #fbd5dc; transition: width .5s ease; }
+.stk__opt.is-mine > i { background: #f6a5b4; }
+.stk__opt > span, .stk__opt > b { position: relative; }
+.stk__opt > b { font-size: .85em; color: #7a1226; }
+
+/* Soru */
+.stk--question { padding: 0; overflow: hidden; width: 14em; gap: 0; }
+.stk__qhead { padding: .8em .8em .7em; background: linear-gradient(135deg, #a3162f, #e1435f); color: #fff; font-weight: 800; font-size: 1.02em; overflow-wrap: anywhere; }
+.stk__qfield { margin: .6em; padding: .6em .7em; border: 0; border-radius: .55em; background: #f1f5f9; color: #4b5563; font: inherit; font-size: .85em; font-weight: 600; text-align: start; cursor: pointer; }
+.stk__qfield:disabled { cursor: default; }
+.stk__qfield.is-hint { cursor: default; text-align: center; }
+
+/* Emoji kaydırıcı */
+.stk--slider { gap: .7em; padding-bottom: 1em; }
+.stk__track { position: relative; height: .5em; margin: .6em .8em 0; border-radius: 999px; background: #e5e7eb; touch-action: none; }
+.stk__track.is-live { cursor: pointer; }
+.stk__track:focus-visible { outline: 2px solid #a3162f; outline-offset: 6px; }
+.stk__fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit; background: linear-gradient(90deg, #f6c95e, #e1435f); }
+.stk__thumb { position: absolute; top: 50%; font-size: 1.9em; line-height: 1; transform: translate(-50%, -50%); filter: drop-shadow(0 .05em .1em rgba(0,0,0,.25)); pointer-events: none; }
+.stk__avg { position: absolute; top: 50%; width: .9em; height: .9em; border: .15em solid #fff; border-radius: 50%; background: #7a1226; transform: translate(-50%, -50%); box-shadow: 0 0 0 1px rgba(0,0,0,.2); }
+
+/* Geri sayım */
+.stk--countdown { background: linear-gradient(135deg, #1d2b64, #4e4376); color: #fff; }
+.stk--countdown .stk__meta { color: rgba(255,255,255,.88); }
+.stk__digits { display: flex; justify-content: center; gap: .35em; }
+.stk__digits span { display: grid; min-width: 2.3em; padding: .3em .25em; border-radius: .45em; background: rgba(255,255,255,.16); }
+.stk__digits b { font-size: 1.5em; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stk__digits small { font-size: .62em; font-weight: 700; opacity: .9; text-transform: uppercase; }
+.stk__done { font-size: 1.2em; font-weight: 800; }
+
+/* Saat / tarih */
+.stk--clock { width: auto; padding: .12em .4em; border-radius: .25em; background: #fff; color: #111827; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .02em; white-space: nowrap; line-height: 1.05; }
+.stk--clock-date { font-size: .55em; padding: .3em .6em; border-radius: .45em; background: #f6c95e; text-transform: uppercase; }
+
+/* İzleyici: görüntüleyenler listesinde anket yanıtı, soru yanıt sayfası */
+.sv .sv__vote { flex: none; max-width: 40%; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--text); font-size: 12px; font-style: normal; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sv .sv__sheet li a > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sv .sv__ask { display: grid; gap: 10px; }
+.sv .sv__ask .sv__sheethead strong { overflow-wrap: anywhere; }
+.sv .sv__ask textarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border-strong); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px; resize: none; }
+.sv .sv__ask .sv__askhint { margin: 0; font-size: 13px; }
+.sv .sv__ask .btn { justify-self: end; }
+
+/* Seçili öğe (editör): ince çerçeve + köşe tutamakları */
+.sol .so.is-edit.is-sel { outline: 1.5px solid rgba(255, 255, 255, .95); outline-offset: 6px; border-radius: 4px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .15); }
+.sol .so__h { position: absolute; width: 10px; height: 10px; border: 1.5px solid #111; border-radius: 3px; background: #fff; pointer-events: none; font-size: 0; }
+.sol .so__h--nw { left: -11px; top: -11px; }
+.sol .so__h--ne { right: -11px; top: -11px; }
+.sol .so__h--sw { left: -11px; bottom: -11px; }
+.sol .so__h--se { right: -11px; bottom: -11px; }
+
+/* Konum çıkartması görünümleri (dokununca değişir) */
+.sol .so--loc-white, .sol .so--loc-whiteLower { background: #fff; color: #a3162f; }
+.sol .so--loc-color, .sol .so--loc-colorLower { background: linear-gradient(135deg, #7a1226, #c8344a 55%, #e1435f); color: #fff; }
+.sol .so--loc-whiteLower, .sol .so--loc-colorLower { text-transform: none; letter-spacing: 0; }
+.sol .so--location span { max-width: 70cqw; overflow: hidden; text-overflow: ellipsis; }
+.sol .so--f-modern { font-family: 'Futura', 'Century Gothic', 'Avenir Next', 'Trebuchet MS', sans-serif; font-weight: 800; letter-spacing: .02em; }
+
+/* İzleyici: 9:16 hikâye çerçevesinin çevresi düz renk değil, aynı görselin bulanık kopyası (editördeki gibi) */
+.sv .sv__stage { overflow: hidden; }
+.sv .sv__sbg { position: absolute; inset: -40px; z-index: 0; background-size: cover; background-position: center; filter: blur(30px) brightness(.5); transform: scale(1.06); pointer-events: none; }
+.sv .sv__stage > .sv__canvas { z-index: 1; }
+/* Telefonda izleyici tam ekran (üstte/altta şerit kalmasın) */
+@media (max-width: 520px) { .sv .sv__frame { height: 100vh; height: 100dvh; max-height: none; } }

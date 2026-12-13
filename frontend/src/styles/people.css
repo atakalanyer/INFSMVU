@@ -1,0 +1,57 @@
+/* =========================================================================
+   Kişiler sayfası ve bildirim ayarları
+   ========================================================================= */
+.people, .settings { display: grid; gap: 14px; max-width: 760px; margin: 0 auto; width: 100%; }
+.people__head h1, .settings__head h1 { font-size: 24px; color: var(--ink); }
+.people__head p { margin-top: 4px; }
+.people__search { display: grid; gap: 12px; padding: 14px; position: sticky; top: calc(var(--topbar-h) + 8px); z-index: 5; }
+.people__filters { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.people__filters::-webkit-scrollbar { display: none; }
+.people__filters .chip { flex: none; border: 0; cursor: pointer; white-space: nowrap; }
+.people__filters .chip:disabled { opacity: .45; cursor: default; }
+.people__recent { padding: 16px; }
+.people__recent-list { display: flex; gap: 14px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.people__recent-item { display: grid; justify-items: center; gap: 4px; width: 68px; color: var(--text); font-size: 12.5px; font-weight: 600; text-align: center; }
+.people__recent-item span { max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.people__results { padding: 6px 8px 10px; }
+.people__list { display: grid; margin: 0; padding: 0; list-style: none; }
+.people__row { display: flex; align-items: center; gap: 10px; padding: 10px 8px; border-radius: 12px; }
+.people__row + .people__row { border-top: 1px solid var(--border); }
+.people__who { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; color: var(--text); }
+.people__txt { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+.people__txt strong { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; }
+.people__txt small { font-size: 13px; color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.people__txt .people__meta { color: var(--muted); font-size: 12.5px; }
+.people__skills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.people__skills i { font-style: normal; padding: 1px 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: 11.5px; font-weight: 600; color: var(--text-soft); }
+.people__acts { display: flex; gap: 6px; flex: none; }
+@media (max-width: 560px) {
+  .people__search { top: var(--topbar-h); }
+  .people__row { flex-wrap: wrap; }
+  .people__acts { width: 100%; padding-left: 68px; }
+  .people__acts .follow-btn { flex: 1; justify-content: center; }
+}
+
+.settings__head { display: flex; align-items: flex-start; gap: 12px; }
+.settings__head > div { flex: 1; }
+.settings__head p { margin-top: 4px; font-size: 14px; }
+.settings__saved { display: inline-flex; align-items: center; gap: 4px; color: var(--success); font-weight: 700; font-size: 13px; white-space: nowrap; }
+.settings__card { padding: 6px 18px 12px; }
+.settings__card h2 { padding: 14px 0 6px; font-size: 16px; color: var(--ink); }
+.settings__row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--border); cursor: pointer; }
+.settings__card h2 + .settings__row { border-top: 0; }
+.settings__ic { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--surface-2); color: var(--text-soft); }
+.settings__txt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.settings__txt strong { font-size: 14.5px; color: var(--text); }
+.settings__txt small { font-size: 12.5px; color: var(--muted); }
+.settings__foot { display: flex; align-items: flex-start; gap: 6px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12.5px; }
+.settings__foot svg { flex: none; margin-top: 2px; }
+
+/* Bildirim kutusu: ayarlar bağlantısı */
+.notif-pop__tools { display: inline-flex; align-items: center; gap: 6px; }
+.notif-pop__settings { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 10px; border: 0; border-top: 1px solid var(--border); background: none; color: var(--accent-ink); font-weight: 700; font-size: 13px; cursor: pointer; }
+.notif-pop__settings:hover { background: var(--surface-2); }
+/* Izgara öğeleri daralabilsin: Arapçada arama kutusunun en küçük genişliği sütundan büyük olup sayfayı sola kaydırıyordu (360px) */
+.people > *, .settings > * { min-width: 0; }
+.pp__search { min-width: 0; max-width: 100%; }
+.pp__search input { min-width: 0; width: 100%; }

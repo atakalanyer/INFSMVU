@@ -1,0 +1,163 @@
+/* =========================================================================
+   Hikâye İZLEYİCİSİ — Instagram düzeni (yalnız .sv.sv--ig kapsamı)
+   Not: bu dosya ana pakette social.css'ten ÖNCE yüklenebilir; bu yüzden seçiciler .sv.sv--ig ile güçlendirildi.
+   Tema ne olursa olsun koyu zemin + beyaz yazı.
+   --cw/--ch: hikâye kartının genişliği/yüksekliği.
+   ========================================================================= */
+.sv.sv--ig {
+  --ch: 100vh; --cw: 100vw; --top: 0px; --rad: 0px;
+  position: fixed; inset: 0; z-index: 1200; display: block; width: 100vw; height: 100vh; margin: 0; padding: 0;
+  background: #1a1a1a; color: #fff; color-scheme: dark; overflow: hidden; -webkit-tap-highlight-color: transparent;
+}
+@supports (height: 100dvh) { .sv.sv--ig { --ch: 100dvh; height: 100dvh; } }
+@media (min-width: 700px) {
+  .sv.sv--ig { --ch: calc(100vh - 32px); --top: 16px; --rad: 10px; --cw: calc(var(--ch) * 9 / 16); }
+  @supports (height: 100dvh) { .sv.sv--ig { --ch: calc(100dvh - 32px); } }
+}
+
+/* Kart (tek parça) */
+.sv.sv--ig .sv__frame {
+  position: absolute; top: var(--top); left: 0; right: 0; z-index: 2; display: block; box-sizing: border-box;
+  width: var(--cw); height: var(--ch); max-width: 100vw; max-height: none; margin: 0 auto; padding: 0;
+  border-radius: var(--rad); overflow: hidden; background: #000; box-shadow: none; transform: none;
+}
+.sv.sv--ig .sv__stage { position: absolute; inset: 0; z-index: 0; display: grid; place-items: center; overflow: hidden; touch-action: manipulation; }
+.sv.sv--ig .sv__canvas { position: relative; z-index: 1; width: min(var(--cw), calc(var(--ch) * 9 / 16)); max-width: 100%; height: auto; aspect-ratio: 9 / 16; }
+.sv.sv--ig .sv__shade { position: absolute; left: 0; right: 0; z-index: 3; pointer-events: none; }
+.sv.sv--ig .sv__shade--top { top: 0; height: 120px; background: linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .2) 55%, rgba(0, 0, 0, 0)); }
+.sv.sv--ig .sv__shade--bot { bottom: 0; height: 150px; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, .35) 55%, rgba(0, 0, 0, .6)); }
+
+/* Üst: ilerleme çubukları + başlık */
+.sv.sv--ig .sv__top { position: absolute; top: 0; left: 0; right: 0; z-index: 5; padding: max(8px, env(safe-area-inset-top)) 12px 0; }
+.sv.sv--ig .sv__bars { position: static; display: flex; gap: 3px; margin: 0 0 10px; }
+.sv.sv--ig .sv__bar { flex: 1; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .35); overflow: hidden; }
+.sv.sv--ig .sv__bar i { display: block; height: 100%; background: #fff; }
+.sv.sv--ig .sv__head { position: static; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0; background: none; }
+.sv.sv--ig .sv__who { display: flex; align-items: center; gap: 10px; min-width: 0; color: #fff; text-decoration: none; }
+.sv.sv--ig .sv__who .avatar { flex: none; }
+.sv.sv--ig .sv__meta { display: grid; min-width: 0; line-height: 1.25; }
+.sv.sv--ig .sv__line { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.sv.sv--ig .sv__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff !important; font-size: 14px; font-weight: 700; text-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
+.sv.sv--ig .sv__ago { flex: none; color: rgba(255, 255, 255, .78) !important; font-size: 13px; text-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
+.sv.sv--ig .sv__song { display: flex; align-items: center; gap: 6px; min-width: 0; color: #fff; font-size: 12.5px; text-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
+.sv.sv--ig .sv__song > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sv.sv--ig .sv__song .mchip__eq { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 10px; flex: none; }
+.sv.sv--ig .sv__song .mchip__eq i { display: block; width: 2px; height: 100%; border-radius: 1px; background: #fff; transform-origin: bottom; }
+.sv.sv--ig .sv__song.is-playing .mchip__eq i { animation: mchip-eq .9s ease-in-out infinite; }
+.sv.sv--ig .sv__song.is-playing .mchip__eq i:nth-child(2) { animation-delay: .15s; }
+.sv.sv--ig .sv__song.is-playing .mchip__eq i:nth-child(3) { animation-delay: .3s; }
+.sv.sv--ig .sv__song.is-playing .mchip__eq i:nth-child(4) { animation-delay: .45s; }
+.sv.sv--ig .sv__tools { display: flex; align-items: center; gap: 0; flex: none; }
+.sv.sv--ig .sv__tools button, .sv.sv--ig .sv__icon {
+  display: grid; place-items: center; width: 40px; height: 40px; min-width: 40px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: #fff; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5)); transition: transform .15s ease;
+}
+.sv.sv--ig .sv__tools button:hover, .sv.sv--ig .sv__icon:hover { background: rgba(255, 255, 255, .12); }
+.sv.sv--ig :is(button, a, input, textarea):focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 4px rgba(0, 0, 0, .5); }
+.sv.sv--ig .sv__x { display: none; }
+
+/* Orta */
+.sv.sv--ig .sv__caption { position: absolute; left: 14px; right: 14px; bottom: calc(var(--kb, 0px) + 86px); z-index: 4; margin: 0; padding: 8px 12px; border-radius: 12px; background: rgba(0, 0, 0, .5); color: #fff; font-size: 15px; font-weight: 600; text-align: center; }
+.sv.sv--ig .sv__paused { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; color: rgba(255, 255, 255, .85); pointer-events: none; }
+
+/* Alt: yanıt kutusu + kalp + gönder */
+.sv.sv--ig .sv__foot { position: absolute; left: 0; right: 0; bottom: var(--kb, 0px); z-index: 5; display: grid; gap: 8px; justify-items: stretch; padding: 10px 12px max(12px, env(safe-area-inset-bottom)); background: none; }
+.sv.sv--ig .sv__reply { display: flex; align-items: center; gap: 6px; width: 100%; max-width: none; margin: 0; }
+.sv.sv--ig .sv__reply input[type='text'] {
+  flex: 1; min-width: 0; height: 44px; padding: 0 18px; border: 1px solid rgba(255, 255, 255, .8) !important; border-radius: 999px;
+  background: rgba(0, 0, 0, .25) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; caret-color: #fff; font-size: 15px; box-shadow: none !important;
+}
+.sv.sv--ig .sv__reply input[type='text']::placeholder { color: rgba(255, 255, 255, .85) !important; -webkit-text-fill-color: rgba(255, 255, 255, .85) !important; }
+.sv.sv--ig .sv__reply input[type='text']:focus { border-color: #fff !important; background: rgba(0, 0, 0, .45) !important; outline: none; }
+.sv.sv--ig .sv__reply .sv__icon { width: 44px; height: 44px; min-width: 44px; background: transparent !important; color: #fff !important; }
+.sv.sv--ig .sv__reply .sv__send:not(.is-on) { opacity: .55; }
+.sv.sv--ig .sv__reply .sv__send:disabled { cursor: default; }
+.sv.sv--ig .sv__heart.is-on { color: #ff3040 !important; }
+.sv.sv--ig .sv__heart.is-pop svg { animation: svPop .45s ease-out; }
+@keyframes svPop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.sv.sv--ig .sv__react { display: flex; justify-content: center; gap: 8px; }
+.sv.sv--ig .sv__react button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .45); font-size: 22px; line-height: 1; }
+.sv.sv--ig .sv__sent { margin: 0; justify-self: center; padding: 4px 12px; border-radius: 999px; background: rgba(0, 0, 0, .55); color: #fff !important; font-size: 13px; }
+.sv.sv--ig .sv__err { margin: 0; justify-self: center; padding: 4px 12px; border-radius: 10px; background: rgba(0, 0, 0, .7); color: #ffc0c8; font-size: 13px; }
+.sv.sv--ig .sv__mine { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+.sv.sv--ig .sv__views { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 10px; border: 0; border-radius: 999px; background: rgba(0, 0, 0, .35); color: #fff; font-size: 14px; font-weight: 600; }
+.sv.sv--ig .sv__views b { font-weight: 800; }
+.sv.sv--ig .sv__confirm { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; color: #fff; font-size: 14px; font-weight: 600; }
+.sv.sv--ig .sv__confirm button { height: 40px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, .6); border-radius: 999px; background: rgba(0, 0, 0, .35); color: #fff; font-weight: 700; }
+.sv.sv--ig .sv__confirm button.is-danger { background: #d92d41; border-color: #d92d41; }
+
+/* Üç nokta menüsü */
+.sv.sv--ig .sv__menuwrap { position: absolute; inset: 0; z-index: 8; display: flex; align-items: flex-end; justify-content: center; padding: 12px 12px max(12px, env(safe-area-inset-bottom)); background: rgba(0, 0, 0, .5); animation: svFade .18s ease-out; }
+.sv.sv--ig .sv__menu { display: grid; width: min(100%, 360px); overflow: hidden; border-radius: 14px; background: #262626; box-shadow: 0 12px 40px rgba(0, 0, 0, .5); animation: svUp .2s ease-out; }
+.sv.sv--ig .sv__menu button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 16px; border: 0; border-top: 1px solid rgba(255, 255, 255, .1); background: transparent; color: #fff; font-size: 15px; font-weight: 600; }
+.sv.sv--ig .sv__menu button:first-child { border-top: 0; }
+.sv.sv--ig .sv__menu button:hover { background: rgba(255, 255, 255, .06); }
+.sv.sv--ig .sv__menu button.is-danger { color: #ff6b7a; }
+@keyframes svFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes svUp { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+
+/* Alt sayfalar (görüntüleyenler, soru yanıtı): her zaman koyu */
+.sv.sv--ig .sv__sheet { z-index: 9; background: #262626 !important; color: #fff !important; }
+.sv.sv--ig .sv__sheet .muted, .sv.sv--ig .sv__sheet small { color: rgba(255, 255, 255, .75) !important; }
+.sv.sv--ig .sv__sheet li a { color: #fff !important; }
+.sv.sv--ig .sv__sheethead button { background: rgba(255, 255, 255, .12) !important; color: #fff !important; }
+.sv.sv--ig .sv__sheet textarea { background: rgba(255, 255, 255, .08) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border-color: rgba(255, 255, 255, .35) !important; }
+.sv.sv--ig .sv__sheet .sv__vote { background: rgba(255, 255, 255, .14); color: #fff; }
+
+/* Masaüstü: yan kişi kartları, ok düğmeleri, sayfa köşesinde kapat */
+.sv.sv--ig .sv__peer, .sv.sv--ig .sv__nav, .sv.sv--ig .sv__xpage { display: none; }
+@media (min-width: 700px) {
+  .sv.sv--ig .sv__xpage { position: absolute; top: 14px; right: 16px; z-index: 6; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; }
+  [dir='rtl'] .sv.sv--ig .sv__xpage { right: auto; left: 16px; }
+  .sv.sv--ig .sv__xpage:hover { background: rgba(255, 255, 255, .1); }
+  .sv.sv--ig .sv__nav { position: absolute; top: calc(var(--top) + var(--ch) / 2 - 16px); z-index: 6; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .85); color: #111; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
+  .sv.sv--ig .sv__nav:hover { background: #fff; }
+  .sv.sv--ig .sv__nav--prev { left: calc(50% - var(--cw) / 2 - 48px); }
+  .sv.sv--ig .sv__nav--next { right: calc(50% - var(--cw) / 2 - 48px); }
+  [dir='rtl'] .sv.sv--ig .sv__nav--prev { left: auto; right: calc(50% - var(--cw) / 2 - 48px); }
+  [dir='rtl'] .sv.sv--ig .sv__nav--next { right: auto; left: calc(50% - var(--cw) / 2 - 48px); }
+  [dir='rtl'] .sv.sv--ig .sv__nav svg { transform: scaleX(-1); }
+  .sv.sv--ig .sv__tools .sv__x { display: none; }
+}
+@media (min-width: 700px) and (min-aspect-ratio: 4 / 3) {
+  .sv.sv--ig .sv__peer {
+    --pw: calc(var(--cw) * .6); --ph: calc(var(--ch) * .6);
+    position: absolute; top: calc(var(--top) + (var(--ch) - var(--ph)) / 2); z-index: 1; display: block; width: var(--pw); height: var(--ph);
+    padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #2b2b2b; color: #fff; cursor: pointer; transition: filter .2s ease;
+  }
+  .sv.sv--ig .sv__peer:hover { filter: brightness(1.15); }
+  .sv.sv--ig .sv__peer--prev { left: calc(50% - var(--cw) / 2 - 72px - var(--pw)); }
+  .sv.sv--ig .sv__peer--next { left: calc(50% + var(--cw) / 2 + 72px); }
+  [dir='rtl'] .sv.sv--ig .sv__peer--prev { left: calc(50% + var(--cw) / 2 + 72px); }
+  [dir='rtl'] .sv.sv--ig .sv__peer--next { left: calc(50% - var(--cw) / 2 - 72px - var(--pw)); }
+  .sv.sv--ig .sv__peerbg { position: absolute; inset: -20px; background-size: cover; background-position: center; filter: blur(22px) brightness(.45); }
+  .sv.sv--ig .sv__peerin { position: relative; display: grid; justify-items: center; align-content: center; gap: 6px; height: 100%; padding: 12px; background: rgba(0, 0, 0, .25); }
+  .sv.sv--ig .sv__peerring { display: inline-grid; padding: 3px; border-radius: 50%; background: rgba(255, 255, 255, .35); }
+  .sv.sv--ig .sv__peerring.is-live { background: linear-gradient(135deg, #f6c95e, #e1435f 55%, #9b1c31); }
+  .sv.sv--ig .sv__peerring .avatar { border: 3px solid #2b2b2b; box-sizing: content-box; }
+  .sv.sv--ig .sv__peer strong { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+  .sv.sv--ig .sv__peer small { color: rgba(255, 255, 255, .8); font-size: 13px; }
+}
+/* Telefon: tam ekran kart, sağ üstte kapat */
+@media (max-width: 699.98px) {
+  .sv.sv--ig .sv__tools .sv__x { display: grid; }
+  .sv.sv--ig .sv__menuwrap { align-items: flex-end; }
+}
+@media (min-width: 700px) { .sv.sv--ig .sv__menuwrap { align-items: center; } }
+@media (prefers-reduced-motion: reduce) { .sv.sv--ig *, .sv.sv--ig *::before { animation: none !important; transition: none !important; } }
+/* Uzun yer tutucu (ör. Arapça) satırı genişletip ikonları dışarı itmesin */
+.sv.sv--ig .sv__foot { grid-template-columns: minmax(0, 1fr); }
+.sv.sv--ig .sv__reply { min-width: 0; }
+.sv.sv--ig .sv__reply input[type='text'] { width: 0; }
+.sv.sv--ig .sv__head, .sv.sv--ig .sv__who { min-width: 0; }
+.sv.sv--ig .sv__views { width: auto; max-width: 70%; justify-content: flex-start; border: 0 !important; }
+/* Bulanık dolgu "düz siyah şerit" gibi görünmesin: biraz daha aydınlık, üst gölge daha hafif */
+.sv.sv--ig .sv__sbg { filter: blur(30px) brightness(.68); }
+.sv.sv--ig .sv__shade--top { background: linear-gradient(rgba(0, 0, 0, .4), rgba(0, 0, 0, .15) 55%, rgba(0, 0, 0, 0)); }
+
+/* Basılı tutunca (Instagram gibi): hikâye durur, üst çubuklar/başlık/kontroller ve alt yanıt çubuğu yumuşakça gizlenir,
+   yalnızca fotoğraf/video kalır; parmak kalkınca geri gelir. Uzun basışta menü/seçim/sürükleme yok. */
+.sv.sv--ig .sv__top, .sv.sv--ig .sv__foot, .sv.sv--ig .sv__shade { transition: opacity .18s ease; }
+.sv.sv--ig.is-holding .sv__top, .sv.sv--ig.is-holding .sv__foot, .sv.sv--ig.is-holding .sv__shade { opacity: 0; pointer-events: none; }
+.sv.sv--ig .sv__stage, .sv.sv--ig .sv__stage * { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.sv.sv--ig .sv__stage img, .sv.sv--ig .sv__stage video { -webkit-user-drag: none; }

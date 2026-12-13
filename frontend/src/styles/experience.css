@@ -1,0 +1,146 @@
+/* =============================================================================
+   Açılış ekranı · Marka yükleme perdesi · Hoş geldin kartı · Rehberli tur
+   ============================================================================= */
+
+/* ---------- Karşılama ekranı (her başarılı girişten sonra; eski sürümün görünümü ve zamanlaması) ---------- */
+.splash-screen {
+  position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; cursor: pointer;
+  background: radial-gradient(circle at center, #1a2a44 0%, #101b30 65%, #0a1120 100%); color: #fff;
+  transition: opacity .48s cubic-bezier(.4, 0, .2, 1), transform .48s ease;
+}
+.splash-screen.is-fading-out { opacity: 0; pointer-events: none; transform: scale(1.04); }
+.splash-screen__glow {
+  position: absolute; width: min(420px, 90vw); height: min(420px, 90vw); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(184, 151, 88, .3) 0%, rgba(128, 0, 32, .25) 45%, transparent 70%);
+  animation: splashGlow 2.5s infinite alternate ease-in-out;
+}
+@keyframes splashGlow { 0% { transform: scale(.85); opacity: .6; } 100% { transform: scale(1.15); opacity: 1; } }
+.splash-screen__content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding: 0 16px; animation: splashIn .7s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes splashIn { from { opacity: 0; transform: translateY(20px) scale(.92); } }
+.splash-screen__logo-wrap {
+  display: grid; place-items: center; padding: 18px; border-radius: 28px; background: rgba(255, 255, 255, .95);
+  border: 1px solid rgba(184, 151, 88, .5); box-shadow: 0 12px 35px rgba(0, 0, 0, .4), 0 0 0 8px rgba(255, 255, 255, .06);
+  animation: splashFloat 2s ease-in-out infinite alternate;
+}
+@keyframes splashFloat { 0% { transform: translateY(0); } 100% { transform: translateY(-6px); } }
+.splash-screen__text h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: .05em; color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
+.splash-screen__text p { margin-top: 4px; font-size: 13.5px; letter-spacing: .02em; color: #f7e3af; }
+.splash-screen__loader { width: 140px; height: 4px; margin-top: 8px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, .15); }
+.splash-screen__progress { width: 0; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #b89758, #fff, #800020); animation: splashProgress 1.1s cubic-bezier(.2, .8, .2, 1) forwards; }
+@keyframes splashProgress { to { width: 100%; } }
+.splash-screen__skip {
+  position: absolute; bottom: calc(24px + env(safe-area-inset-bottom)); inset-inline-end: 24px; padding: 8px 16px; border-radius: 999px;
+  color: rgba(255, 255, 255, .9); border: 1px solid rgba(255, 255, 255, .3); font-size: 13px; font-weight: 600;
+}
+.splash-screen__skip:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .splash-screen__glow, .splash-screen__logo-wrap, .splash-screen__content { animation: none !important; }
+  .splash-screen__progress { animation: none !important; width: 100%; }
+}
+:root[data-hareket='az'] .splash-screen__glow, :root[data-hareket='az'] .splash-screen__logo-wrap, :root[data-hareket='az'] .splash-screen__content { animation: none; }
+:root[data-hareket='az'] .splash-screen__progress { animation: none; width: 100%; }
+
+/* ---------- Asistan selamı (karşılamadan sonra) ---------- */
+.ast-hello {
+  position: fixed; z-index: 130; inset-inline-end: 18px; bottom: calc(96px + env(safe-area-inset-bottom)); max-width: min(330px, calc(100vw - 32px));
+  display: flex; align-items: flex-start; gap: 10px; padding: 12px 12px 12px 14px; border-radius: 18px 18px 6px 18px; text-align: start;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); box-shadow: var(--e3); cursor: pointer;
+  animation: astHello .45s var(--ease-spring) both;
+}
+[dir='rtl'] .ast-hello { border-radius: 18px 18px 18px 6px; }
+.ast-hello.is-out { animation: astHelloOut .3s var(--ease) both; }
+@keyframes astHello { from { opacity: 0; transform: translateY(12px) scale(.94); } }
+@keyframes astHelloOut { to { opacity: 0; transform: translateY(8px) scale(.97); } }
+.ast-hello__txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ast-hello__txt strong { font-size: 15px; color: var(--ink); }
+.ast-hello__txt span { font-size: 13.5px; line-height: 1.45; color: var(--text-soft); }
+.ast-hello__x { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; color: var(--muted); }
+.ast-hello__x:hover { background: var(--surface-2); color: var(--ink); }
+@media (max-width: 768px) { .ast-hello { bottom: calc(var(--bn-h) + 84px + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) { .ast-hello, .ast-hello.is-out { animation: none; } }
+
+/* ---------- Marka yükleme perdesi ---------- */
+.busy {
+  position: fixed; inset: 0; z-index: 500; display: grid; place-items: center;
+  background: rgba(10, 18, 36, .42); -webkit-backdrop-filter: blur(6px) saturate(1.2); backdrop-filter: blur(6px) saturate(1.2);
+  animation: dsFade .18s var(--ease);
+}
+.busy__card {
+  display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 28px 32px 24px; border-radius: 28px; min-width: 228px; max-width: min(320px, calc(100vw - 32px));
+  background: linear-gradient(160deg, rgba(255, 255, 255, .82), rgba(255, 255, 255, .62));
+  -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, .7);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 24px 60px -18px rgba(10, 18, 36, .45);
+  animation: dsPop .24s var(--ease);
+}
+:root[data-theme='dark'] .busy__card {
+  background: linear-gradient(160deg, rgba(30, 41, 66, .78), rgba(16, 25, 45, .66));
+  border-color: rgba(255, 255, 255, .09);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 24px 60px -18px rgba(0, 0, 0, .7);
+}
+
+/* ---------- Hoş geldin kartı ---------- */
+.tw-layer { position: fixed; inset: 0; z-index: 190; display: grid; place-items: center; padding: 16px; background: rgba(8, 14, 28, .55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: dsFade .25s var(--ease); }
+.tw { width: min(460px, 100%); max-height: calc(100dvh - 32px); overflow: auto; border-radius: 26px; background: var(--surface); box-shadow: var(--e3); animation: twIn .5s var(--ease-spring); }
+@keyframes twIn { from { transform: translateY(18px) scale(.96); opacity: 0; } }
+.tw__art { position: relative; height: 150px; background: var(--grad-hero); overflow: hidden; }
+.tw__art > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tw__logo { position: absolute; left: 50%; bottom: -34px; transform: translateX(-50%); display: grid; place-items: center; width: 92px; height: 92px; border-radius: 28px; background: #fff; box-shadow: var(--e2), 0 0 0 6px var(--surface); }
+.tw__body { padding: 48px 26px 24px; text-align: center; }
+.tw__body h2 { font-size: 22px; margin-bottom: 4px; }
+.tw__hi { font-weight: 650; color: var(--accent-ink); margin-bottom: 8px; }
+.tw__body > p { color: var(--text-soft); line-height: 1.55; }
+.tw__list { display: grid; gap: 8px; margin: 16px 0 20px; text-align: start; }
+.tw__list li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 14px; font-weight: 550; color: var(--text-soft); }
+.tw__list .ico { color: var(--brand); }
+.tw__actions { display: flex; justify-content: space-between; gap: 10px; }
+.tw__actions .btn--primary { flex: 1; max-width: 230px; margin-inline-start: auto; }
+
+/* ---------- Tur (spot ışığı) — ux.css üzerine ---------- */
+.tour__mask { position: fixed; inset: 0; background: rgba(8, 14, 28, .6); pointer-events: none; animation: dsFade .25s var(--ease); }
+.tour__ring { position: fixed; border-radius: 16px; pointer-events: none; box-shadow: 0 0 0 2px rgba(255, 255, 255, .95), 0 0 0 7px rgba(var(--brand-rgb), .4); transition: top .38s var(--ease), left .38s var(--ease), width .38s var(--ease), height .38s var(--ease); }
+.tour__card { border-radius: 20px !important; box-shadow: var(--e3) !important; background: var(--surface) !important; border: 1px solid var(--border); }
+.tour__ico { background: var(--grad-brand) !important; box-shadow: 0 6px 14px -6px rgba(var(--brand-rgb), .8) !important; }
+.tour__dots i.is-on { background: var(--grad-brand) !important; }
+.tour__dots i.is-done { background: var(--brand-soft-2) !important; }
+
+/* ---------- Markalı yükleme göstergesi (components/common/BrandLoader.jsx) ---------- */
+.busy p { font-weight: 650; color: var(--ink); text-align: center; max-width: 260px; }
+.bl {
+  position: relative; display: inline-grid; place-items: center; flex: none; direction: ltr;
+  width: var(--bl, 96px); height: var(--bl, 96px); isolation: isolate;
+}
+.bl > * { grid-area: 1 / 1; }
+/* Nefes alan ışıma (diskin arkasında) */
+.bl__glow {
+  width: 100%; height: 100%; border-radius: 50%; z-index: -1;
+  background: radial-gradient(closest-side, rgba(239, 48, 71, .42), rgba(239, 48, 71, .14) 62%, transparent 100%);
+  animation: blGlow 2.6s ease-in-out infinite;
+}
+/* İnce iz halkası + üstünde dönen degrade yay (CSS maskesi: kenarı keskin, her ölçekte tam daire) */
+.bl__track, .bl__ring {
+  width: 100%; height: 100%; border-radius: 50%;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--bl-w, 4px)), #000 calc(100% - var(--bl-w, 4px) + .5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--bl-w, 4px)), #000 calc(100% - var(--bl-w, 4px) + .5px));
+}
+.bl__track { background: rgba(var(--brand-rgb), .14); }
+.bl__ring {
+  background: conic-gradient(from 0deg, rgba(var(--brand-rgb), 0) 0deg, rgba(var(--brand-rgb), .15) 120deg, var(--brand-3, var(--brand)) 250deg, var(--brand) 350deg, rgba(var(--brand-rgb), 0) 360deg);
+  animation: blSpin 1.15s linear infinite; will-change: transform;
+}
+/* Okulun kırmızı diski: kusursuz daire, beyaz amblem tam ortada. Logo DÖNMEZ. */
+.bl__disc {
+  display: grid; place-items: center; width: var(--bl-disc, 62px); height: var(--bl-disc, 62px); border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, #ff6577 0%, #ef3047 46%, #c8162f 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -6px 14px rgba(110, 0, 18, .28), 0 6px 18px -6px rgba(200, 22, 47, .65);
+}
+.bl__emblem { display: block; filter: drop-shadow(0 1px 1px rgba(90, 0, 14, .25)); }
+@keyframes blSpin { to { transform: rotate(360deg); } }
+@keyframes blGlow { 0%, 100% { transform: scale(.9); opacity: .55; } 50% { transform: scale(1.06); opacity: 1; } }
+/* Azaltılmış hareket: halka yavaş döner (ilerleme hissi kalsın), ışıma sabit */
+@media (prefers-reduced-motion: reduce) {
+  .bl__ring { animation: blSpin 2.4s linear infinite !important; animation-duration: 2.4s !important; animation-iteration-count: infinite !important; }
+  .bl__glow { animation: none !important; opacity: .75; }
+}
+:root[data-hareket='az'] .bl__glow { animation: none; opacity: .75; }
+.boot-loader .bl, .leave-veil .bl { margin-bottom: 4px; }

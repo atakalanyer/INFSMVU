@@ -1,0 +1,125 @@
+/* =============================================================================
+   Akış — yeni karşılama (FeedHero), Genel Kültür kartı ve akış kartlarının ortak dili
+   ============================================================================= */
+
+/* ---------- Karşılama ---------- */
+.fh {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 22px 22px 16px; border-radius: var(--r-xl);
+  background: var(--grad-hero); color: #fff; box-shadow: var(--e2);
+}
+.fh::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; opacity: .14;
+  background-image: radial-gradient(circle at 1px 1px, #fff 1px, transparent 1.4px); background-size: 18px 18px;
+  mask-image: linear-gradient(100deg, #000 10%, transparent 70%);
+}
+.fh::after {
+  content: ''; position: absolute; z-index: -1; width: 340px; height: 340px; inset-inline-end: -120px; top: -160px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.18), transparent 65%);
+}
+.fh__art { position: absolute; z-index: -1; inset-inline-end: 0; bottom: 0; width: min(46%, 360px); height: auto; color: #fff; }
+[dir='rtl'] .fh__art { transform: scaleX(-1); }
+.fh__top { max-width: 560px; }
+.fh__date { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 650; color: rgba(255,255,255,.78); text-transform: capitalize; }
+.fh__title { color: #fff; font-size: clamp(22px, 3.2vw, 28px); margin: 6px 0 4px; letter-spacing: -.02em; }
+.fh__sub { color: rgba(255,255,255,.82); font-size: var(--fs-md); line-height: 1.5; }
+.fh__notice {
+  display: flex; align-items: center; gap: 10px; max-width: 560px; padding: 9px 10px 9px 12px; border-radius: 14px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.fh__notice-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.fh__notice-txt strong { font-size: 14px; color: #fff; }
+.fh__notice-txt small { color: rgba(255,255,255,.78); font-size: 12.5px; }
+.fh__notice-link { font-size: 12.5px; font-weight: 700; color: #fff; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.fh__notice-x { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; color: rgba(255,255,255,.8); }
+.fh__notice-x:hover { background: rgba(255,255,255,.14); color: #fff; }
+.fh__notice--exam { background: rgba(255, 196, 77, .18); border-color: rgba(255, 196, 77, .4); }
+.fh__quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 600px; }
+.fh__quick a {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 12px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); color: #fff; font-weight: 650; font-size: 13.5px;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: background var(--t-fast), transform var(--t-fast) var(--ease);
+}
+.fh__quick a:hover { background: rgba(255,255,255,.2); transform: translateY(-1px); }
+.fh__quick a span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 640px) {
+  .fh { padding: 18px 16px 14px; border-radius: 20px; }
+  .fh__quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fh__art { width: 62%; opacity: .7; }
+}
+
+/* ---------- Akış kartlarının ritmi ---------- */
+.feed-col { gap: 16px; }
+.feed-tabs { padding: 2px 0; }
+.composer.card { border-radius: var(--r-lg); }
+.composer__input { border-radius: var(--r-pill) !important; background: var(--surface-2) !important; border: 1px solid var(--border) !important; transition: border-color var(--t-fast), background var(--t-fast); }
+.composer__input:hover { border-color: var(--border-strong) !important; background: var(--surface) !important; }
+.composer__chip { border-radius: 999px !important; transition: background var(--t-fast), color var(--t-fast), transform var(--t-fast) var(--ease); }
+.composer__chip:hover { transform: translateY(-1px); }
+.composer__chip .ico { color: var(--brand); }
+.composer__chip:nth-child(2) .ico { color: var(--cat-event); }
+.composer__chip:nth-child(3) .ico { color: var(--cat-project); }
+.composer__chip:nth-child(4) .ico { color: var(--cat-ann); }
+.composer__chip--primary .ico { color: inherit; }
+
+/* Kart girişte yumuşak belirme + üzerinde hafif yükselme (yalnız fareyle) */
+@media (hover: hover) {
+  .feed-col > .card, .post-card, .sp-card { transition: box-shadow var(--t-mid) var(--ease), border-color var(--t-mid) var(--ease); }
+  .feed-col > .card:hover, .post-card:hover { box-shadow: var(--e2); border-color: var(--border-strong); }
+}
+
+/* Kategori renk vurgusu: proje kartlarında ince üst çizgi */
+.post-card { position: relative; }
+.post-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; border-radius: var(--r-lg) var(--r-lg) 0 0; background: linear-gradient(90deg, var(--cat-project), color-mix(in srgb, var(--cat-project) 30%, transparent)); opacity: .7; }
+
+/* ---------- Genel Kültür kartı ---------- */
+.gk { position: relative; overflow: hidden; padding: 18px 18px 14px; border-radius: var(--r-lg); }
+.gk::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 4px;
+  background: linear-gradient(90deg, var(--cat-project), var(--cat-club), var(--brand));
+}
+.gk__head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.gk__badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
+.gk__x { margin-inline-start: auto; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; color: var(--muted); }
+.gk__x:hover { background: var(--surface-2); color: var(--ink); }
+.gk__q { font-size: var(--fs-lg); line-height: 1.4; margin-bottom: 12px; }
+.gk__opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.gk__opt {
+  position: relative; width: 100%; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+  border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface); text-align: start; font-weight: 600; font-size: 14px; color: var(--text);
+  transition: border-color var(--t-fast), background var(--t-fast), transform var(--t-fast) var(--ease), opacity var(--t-mid);
+}
+.gk__opt:not(:disabled):hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--border)); background: var(--brand-soft); transform: translateY(-1px); }
+.gk__opt:disabled { cursor: default; }
+.gk__letter { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--surface-3); font-size: 12px; font-weight: 800; color: var(--muted); }
+.gk__text { flex: 1; min-width: 0; }
+.gk__mark { flex: none; }
+.gk__opt.is-correct { border-color: var(--success); background: var(--success-bg); animation: gkPop .45s var(--ease-spring); }
+.gk__opt.is-correct .gk__letter { background: var(--success); color: #fff; }
+.gk__opt.is-correct .gk__mark { color: var(--success); }
+.gk__opt.is-wrong { border-color: var(--danger); background: var(--danger-bg); animation: gkShake .42s var(--ease); }
+.gk__opt.is-wrong .gk__letter { background: var(--danger); color: #fff; }
+.gk__opt.is-wrong .gk__mark { color: var(--danger); }
+.gk__opt.is-dim { opacity: .55; }
+@keyframes gkPop { 0% { transform: scale(.97); } 60% { transform: scale(1.02); } 100% { transform: none; } }
+@keyframes gkShake { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+.gk__result { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); animation: setIn var(--t-mid) var(--ease); }
+.gk--right .gk__result { background: var(--success-bg); }
+.gk__result strong { display: block; margin-bottom: 2px; color: var(--ink); }
+.gk__result p { font-size: 14px; color: var(--text-soft); line-height: 1.5; }
+.gk__foot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; font-size: 12.5px; color: var(--faint); }
+.gk__foot span { margin-inline-end: auto; }
+.gk__foot .link-btn { font-size: 12.5px; }
+@media (max-width: 520px) { .gk__opts { grid-template-columns: 1fr; } }
+
+/* Sağ panel: koyu kartta okunmayan başlık düzeltmesi */
+.card--accent h3, .card--accent .card__title { color: #fff !important; }
+.card--accent { background: var(--grad-hero) !important; border: 0 !important; }
+/* Dar telefonda takvim duyurusu: başlık tam genişlik, "Akademik takvim" bağlantısı alt satırda (başlık tek sözcük sütununa sıkışmasın) */
+@media (max-width: 420px) {
+  .fh__notice { flex-wrap: wrap; row-gap: 4px; }
+  .fh__notice-txt { flex: 1 1 calc(100% - 64px); }
+  .fh__notice-link { order: 5; flex: 1 0 100%; padding-inline-start: 26px; }
+}

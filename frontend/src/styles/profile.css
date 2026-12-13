@@ -1,0 +1,246 @@
+/* =========================================================================
+   Profil (Instagram başlığı + LinkedIn bölümleri), öne çıkanlar, öneriler
+   ========================================================================= */
+.pf { display: grid; gap: 16px; max-width: 1080px; margin: 0 auto; width: 100%; }
+
+/* ---------- Başlık kartı ---------- */
+.pf-head { position: relative; padding: 0 0 6px; overflow: hidden; }
+.pf-cover { position: relative; aspect-ratio: 4 / 1; min-height: 120px; max-height: 260px; background: var(--surface-2); overflow: hidden; }
+.pf-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pf-cover--fallback { background: linear-gradient(120deg, var(--navy-700), var(--blue-600) 60%, #c9475b); }
+.pf-cover__edit {
+  position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 38px; height: 38px;
+  border-radius: 50%; border: 0; background: rgba(255, 255, 255, .92); color: #111827; box-shadow: var(--shadow); cursor: pointer;
+}
+.pf-head__body { position: relative; padding: 0 24px 10px; }
+.pf-head__top { display: flex; align-items: flex-end; gap: 24px; margin-top: -66px; }
+.pf-avatar { position: relative; flex: none; }
+.pf-avatar__ring { display: inline-grid; padding: 4px; border: 0; border-radius: 50%; background: var(--surface); cursor: default; }
+button.pf-avatar__ring { cursor: pointer; }
+.pf-avatar__ring.is-live { background: conic-gradient(from 210deg, #f6c95e, #e1435f, #9b1c31, #f6c95e); }
+.pf-avatar__ring.is-seen { background: var(--border-strong); }
+.pf-avatar__ring .avatar { border: 4px solid var(--surface); box-sizing: content-box; }
+.pf-avatar__cam {
+  position: absolute; right: 8px; bottom: 8px; display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 50%; border: 3px solid var(--surface); background: var(--ink); color: var(--surface); cursor: pointer;
+}
+.pf-stats { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0 0 6px; padding: 0; list-style: none; max-width: 460px; }
+.pf-stats button { display: grid; justify-items: center; gap: 0; width: 100%; padding: 8px 4px; border: 0; border-radius: 12px; background: none; color: var(--text); cursor: pointer; }
+.pf-stats button:hover { background: var(--surface-2); }
+.pf-stats strong { font-size: 19px; font-weight: 800; line-height: 1.2; }
+.pf-stats span { font-size: 13px; color: var(--muted); }
+
+.pf-id { display: grid; gap: 6px; margin-top: 12px; }
+.pf-id h1 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 24px; line-height: 1.25; color: var(--ink); }
+.pf-id__badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pf-pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-soft); font-size: 12px; font-weight: 700; }
+.pf-id__headline { font-size: 15.5px; color: var(--text); font-weight: 500; }
+.pf-id__meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; color: var(--muted); }
+.pf-id__meta span { display: inline-flex; align-items: center; gap: 5px; }
+.pf-id__meta a { color: var(--accent-ink); font-weight: 600; }
+.pf-id__bio { font-size: 14.5px; line-height: 1.55; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.pf-id__links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.pf-id__links a { display: inline-flex; align-items: center; gap: 5px; color: var(--accent-ink); font-weight: 700; font-size: 13.5px; }
+.pf-id__links a:hover { text-decoration: underline; }
+.pf-mutual { display: inline-flex; align-items: center; gap: 8px; padding: 2px 0; border: 0; background: none; color: var(--muted); font-size: 13px; text-align: left; cursor: pointer; }
+.pf-mutual:hover span:last-child { text-decoration: underline; }
+.pf-mutual__avs { display: inline-flex; }
+.pf-mutual__avs .avatar { margin-left: -6px; box-shadow: 0 0 0 2px var(--surface); border-radius: 50%; }
+.pf-mutual__avs .avatar:first-child { margin-left: 0; }
+
+.pf-cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.pf-cta .btn { min-height: 40px; }
+.pf-cta__icon { width: 42px; padding: 0 !important; justify-content: center; }
+
+/* ---------- Öne çıkanlar ---------- */
+.hl-row { padding: 6px 16px 10px; border-top: 1px solid var(--border); margin-top: 8px; }
+.hl-row ul { display: flex; gap: 18px; margin: 0; padding: 8px 8px 2px; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.hl-row ul::-webkit-scrollbar { display: none; }
+.hl-row__li { position: relative; }
+.hl-row__item { display: grid; justify-items: center; gap: 6px; width: 78px; padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; }
+.hl-row__name { max-width: 78px; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hl-row__edit { position: absolute; top: 46px; right: 2px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--surface); background: var(--ink); color: var(--surface); cursor: pointer; }
+.hl-ring { display: grid; place-items: center; width: 72px; height: 72px; padding: 3px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--surface); overflow: hidden; }
+.hl-ring .hl-thumb { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.hl-ring--new { border: 1.5px dashed var(--border-strong); color: var(--text-soft); }
+.hl-ring--lg { width: 104px; height: 104px; }
+.hl-thumb { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--surface-2); }
+.hl-thumb--empty { display: grid; place-items: center; color: var(--muted); }
+.hl-pick { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 10px; padding: 0; list-style: none; }
+.hl-pick__item { position: relative; display: grid; justify-items: center; gap: 6px; width: 80px; padding: 0; border: 0; background: none; color: var(--text); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.hl-pick__item span:last-of-type { max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hl-pick__item:disabled { opacity: .55; cursor: default; }
+.hl-pick__in { display: inline-flex; align-items: center; gap: 3px; color: var(--success); font-weight: 700; }
+.hl-new { display: flex; gap: 8px; margin-bottom: 8px; }
+.hl-new input, .hl-details input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 10px; font: inherit; background: var(--surface); color: var(--text); }
+.hl-note { font-size: 13px; margin: 0 0 10px; }
+.hl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; max-height: 52vh; overflow-y: auto; }
+.hl-grid__item { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: var(--surface-2); cursor: pointer; }
+.hl-grid__item.is-on { border-color: var(--accent-ink); }
+.hl-grid__item.is-on .hl-thumb { opacity: .8; }
+.hl-grid__date { position: absolute; left: 6px; top: 6px; padding: 2px 6px; border-radius: 6px; background: rgba(15, 23, 42, .7); color: #fff; font-size: 11px; font-weight: 700; }
+.hl-grid__kind { position: absolute; left: 6px; bottom: 6px; color: #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
+.hl-grid__check { position: absolute; right: 6px; bottom: 6px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; background: rgba(15, 23, 42, .35); color: #fff; font-size: 12px; font-weight: 800; }
+.hl-grid__check.is-on { background: var(--accent-ink); border-color: var(--accent-ink); }
+.hl-details { display: grid; gap: 12px; }
+.hl-details__cover { display: grid; justify-items: center; gap: 10px; }
+.hl-details__cover input { width: min(320px, 100%); text-align: center; font-weight: 700; }
+.hl-covers { display: flex; gap: 8px; margin: 0; padding: 0 0 4px; list-style: none; overflow-x: auto; }
+.hl-covers__item { display: block; width: 64px; aspect-ratio: 9 / 16; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; cursor: pointer; background: var(--surface-2); }
+.hl-covers__item.is-on { border-color: var(--accent-ink); }
+
+/* ---------- Gövde: sekmeler + yan sütun ---------- */
+.pf-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+.pf-main { display: grid; gap: 14px; min-width: 0; }
+.pf-side { display: grid; gap: 14px; position: sticky; top: calc(var(--topbar-h) + 16px); }
+.pf-tabs { display: flex; gap: 4px; padding: 5px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+.pf-tabs::-webkit-scrollbar { display: none; }
+.pf-tabs button { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: none; color: var(--muted); font-weight: 700; font-size: 14px; cursor: pointer; white-space: nowrap; }
+.pf-tabs button:hover { color: var(--text); background: var(--surface-2); }
+.pf-tabs button.is-on { background: var(--ink); color: var(--surface); }
+.pf-tabs small { min-width: 20px; padding: 0 6px; border-radius: 999px; background: rgba(127, 127, 127, .22); font-size: 11.5px; line-height: 19px; }
+.pf-about { display: grid; gap: 14px; }
+
+.pf-card { padding: 18px 20px; }
+.pf-card__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.pf-card__head h2 { font-size: 17px; color: var(--ink); }
+.pf-card__text { font-size: 14.5px; line-height: 1.6; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.pf-card__empty { font-size: 13.5px; }
+.pf-card__sub { margin: 14px 0 6px; font-size: 14px; color: var(--ink); }
+.pf-skills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pf-card--add .pf-addchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.pf-card--add .chip { display: inline-flex; align-items: center; gap: 6px; border: 0; cursor: pointer; }
+.pf-card--add h2 { font-size: 15px; color: var(--ink); }
+
+/* LinkedIn kayıt satırı */
+.pe-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.pe { position: relative; display: flex; gap: 14px; padding: 12px 0; }
+.pe + .pe { border-top: 1px solid var(--border); }
+.pe__ic { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 10px; background: var(--surface-2); color: var(--text-soft); border: 1px solid var(--border); }
+.pe__body { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.pe__body strong { font-size: 15px; color: var(--text); }
+.pe__body > span { font-size: 14px; color: var(--text); }
+.pe__body small { font-size: 13px; color: var(--muted); }
+.pe__body p { margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.pe__link { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; width: fit-content; padding: 5px 12px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--text-soft); }
+.pe__link:hover { border-color: var(--text-soft); color: var(--text); }
+.pe__edit { flex: none; align-self: flex-start; }
+.pe-form { display: grid; gap: 12px; }
+.pe-form label { display: grid; gap: 5px; font-size: 13.5px; font-weight: 700; color: var(--text); }
+.pe-form input, .pe-form select, .pe-form textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 10px; font: inherit; font-weight: 500; background: var(--surface); color: var(--text); }
+.pe-form textarea { resize: vertical; }
+.pe-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pe-form__check { display: flex !important; align-items: center; gap: 8px; font-weight: 600 !important; cursor: pointer; }
+.pe-form__check input { width: 17px; height: 17px; accent-color: var(--accent-ink); }
+
+
+/* Gönderi ızgarası / liste seçici */
+.ppost { display: grid; gap: 10px; }
+.ppost__bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; }
+.seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); }
+.seg button { display: grid; place-items: center; width: 38px; height: 32px; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; }
+.seg button.is-on { background: var(--ink); color: var(--surface); }
+.ptile--text { background: linear-gradient(140deg, var(--navy-700), var(--blue-600)); }
+.ptile__text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px; color: #fff; font-size: 13px; font-weight: 600; line-height: 1.35; text-align: center; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; }
+.ptile__pin { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(15, 23, 42, .72); color: #fff; }
+
+/* Takip listesi satırı + öneriler */
+.ulist__row { display: flex; align-items: center; gap: 8px; }
+.ulist__row .ulist__item { flex: 1; min-width: 0; }
+.follow-btn { flex: none; white-space: nowrap; }
+.sugg { padding: 16px; }
+.sugg__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.sugg__head .card__title { margin: 0; font-size: 15px; }
+.sugg__head .link-btn { font-size: 13px; font-weight: 700; }
+.sugg__list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.sugg__item { position: relative; display: flex; align-items: center; gap: 10px; padding: 8px 26px 8px 0; }
+.sugg__who { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; color: var(--text); }
+.sugg__txt { display: flex; flex-direction: column; min-width: 0; }
+.sugg__txt strong { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sugg__txt small { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sugg__txt em { font-style: normal; font-size: 12px; color: var(--text-soft); }
+.sugg__x { position: absolute; top: 6px; right: 0; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.sugg__x:hover { background: var(--surface-2); color: var(--text); }
+.sugg--list .follow-btn { padding-inline: 10px; }
+/* Yatay kart şeridi (akış/kişiler) */
+.sugg--rail .sugg__list { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+.sugg--rail .sugg__item { flex: 0 0 168px; flex-direction: column; padding: 16px 10px 12px; border: 1px solid var(--border); border-radius: 14px; text-align: center; }
+.sugg--rail .sugg__who { flex-direction: column; }
+.sugg--rail .sugg__txt { align-items: center; width: 100%; }
+.sugg--rail .follow-btn { width: 100%; justify-content: center; }
+.sugg--rail .sugg__x { top: 6px; right: 6px; }
+
+
+@media (max-width: 1024px) {
+  .pf-layout { grid-template-columns: minmax(0, 1fr); }
+  .pf-side { position: static; }
+}
+@media (max-width: 640px) {
+  .pf { gap: 12px; }
+  .pf-cover { aspect-ratio: 3 / 1; min-height: 96px; }
+  .pf-head__body { padding: 0 14px 8px; }
+  .pf-head__top { gap: 10px; margin-top: -44px; align-items: flex-end; }
+  .pf-avatar__ring .avatar { width: 86px !important; height: 86px !important; border-width: 3px; }
+  .pf-avatar__ring .avatar { font-size: 32px !important; }
+  .pf-avatar__cam { width: 28px; height: 28px; right: 2px; bottom: 2px; }
+  .pf-stats { margin-bottom: 0; }
+  .pf-stats button { padding: 6px 2px; }
+  .pf-stats strong { font-size: 16.5px; }
+  .pf-stats span { font-size: 11.5px; }
+  .pf-id h1 { font-size: 20px; }
+  .pf-cta { display: grid; grid-template-columns: 1fr 1fr 40px 40px; gap: 6px; }
+  .pf-cta .btn { padding-inline: 8px; font-size: 13.5px; white-space: nowrap; justify-content: center; }
+  .pf-cta .btn > svg { display: none; }
+  .pf-cta .pf-cta__icon > svg, .pf-cta .follow-btn > svg { display: inline-block; }
+  .pf-cta__icon { width: 40px; }
+  .pf-tabs button { flex: 0 0 auto; padding: 0 12px; }
+  .pf-card { padding: 16px; }
+  .pe-form__row { grid-template-columns: 1fr; }
+  .hl-row { padding: 4px 6px 8px; }
+  .hl-row ul { gap: 12px; }
+  .hl-ring { width: 64px; height: 64px; }
+  .hl-row__item { width: 70px; }
+  .hl-row__edit { top: 40px; }
+  .pgrid { gap: 2px; }
+  .ptile { border-radius: 0; }
+}
+@media (max-width: 340px) {
+  .pf-stats span { font-size: 10.5px; }
+}
+/* Sekmeler sığsın; taşarsa kaydırılabilir olduğunu belli et */
+.pf-tabs button { padding: 0 11px; gap: 6px; transition: background .2s, color .2s; }
+@media (max-width: 1400px) and (min-width: 1025px) { .pf-tabs button { font-size: 13.5px; padding: 0 9px; } }
+.pf-tabs button.is-on { box-shadow: 0 6px 14px -8px rgba(16, 27, 48, .6); }
+.pf-tabs button.is-on .ico { animation: navPop .45s var(--ease-spring, ease); }
+@media (max-width: 1240px) and (min-width: 1025px) { .pf-tabs .ico { display: none; } .pf-tabs button { padding: 0 6px; font-size: 13px; } .pf-tabs { gap: 2px; } }
+@media (max-width: 1090px) and (min-width: 1025px), (max-width: 560px) { .pf-tabs { -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent); mask-image: linear-gradient(90deg, #000 86%, transparent); } }
+
+/* Kendi profilinde avatarın sağ altında "+" — hikâye ekleme ekranını doğrudan açar (Instagram gibi) */
+.pf-avatar__add {
+  position: absolute; right: 6px; bottom: 6px; z-index: 2; display: grid; place-items: center; width: 32px; height: 32px; padding: 0;
+  border: 3px solid var(--surface); border-radius: 50%; background: #0b6bcb; color: #fff; cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .18); transition: transform .12s ease;
+}
+.pf-avatar__add:hover { transform: scale(1.06); }
+.pf-avatar__add:focus-visible { outline: 3px solid color-mix(in srgb, #0b6bcb 45%, transparent); outline-offset: 2px; }
+@media (max-width: 640px) { .pf-avatar__add { right: 2px; bottom: 2px; width: 28px; height: 28px; } }
+
+/* Profil eylem düğmeleri (telefon): ana düğmeler eşit genişlikte tek satır, paylaş + zil aynı satırın sonunda yan yana.
+   Dar ekranda (<380px) ikonlar alttaki satırda, birbirine bitişik ve ortalı. Başkasının profilinde (Takip et / Mesaj / ⋯) aynı düzen. */
+@media (max-width: 640px) {
+  .pf-cta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 40px 40px; gap: 6px; align-items: stretch; }
+  .pf-cta:not(:has(> :nth-child(4))) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 40px; }
+  .pf-cta > * { min-width: 0; margin: 0; }
+  /* Uzun etiket (ör. Arapça "تعديل الملف الشخصي") kesilmez: iki satıra dengeli kırılır */
+  .pf-cta > .btn, .pf-cta > .follow-btn { width: 100%; min-height: 40px; height: auto; padding: 4px 6px; white-space: normal; text-wrap: balance; line-height: 1.15; font-size: 13px; text-align: center; overflow-wrap: break-word; }
+  .pf-cta > .pf-cta__icon { width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0 !important; align-self: center; }
+  .pf-cta > :only-child { grid-column: 1 / -1; }
+}
+@media (max-width: 379px) {
+  .pf-cta, .pf-cta:not(:has(> :nth-child(4))) { grid-template-columns: minmax(0, 1fr) 40px 40px minmax(0, 1fr); row-gap: 8px; }
+  .pf-cta > :nth-child(1):not(:only-child) { grid-column: 1 / 3; }
+  .pf-cta > :nth-child(2) { grid-column: 3 / 5; }
+  .pf-cta > .pf-cta__icon:nth-child(3) { grid-column: 2; grid-row: 2; }
+  .pf-cta > .pf-cta__icon:nth-child(4) { grid-column: 3; grid-row: 2; }
+  .pf-cta > .pf-cta__icon:nth-child(3):last-child { grid-column: 2 / 4; justify-self: center; }
+}

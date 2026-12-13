@@ -1,0 +1,199 @@
+/* =========================================================================
+   Instagram / LinkedIn seviyesinde ortak parçalar:
+   seçenek sayfası, onay penceresi, gönderi düzenleyici, gönderi oluşturucu,
+   fotoğraf düzeltme, profil, öne çıkanlar, tepki, arama ve ayarlar.
+   ========================================================================= */
+
+/* ---------- Katman (portal) ---------- */
+.ig-layer {
+  position: fixed; inset: 0; z-index: 140;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  background: rgba(10, 16, 30, 0.58);
+  animation: igFade 0.14s ease-out;
+}
+:root[data-theme='dark'] .ig-layer { background: rgba(2, 6, 14, 0.74); }
+@keyframes igFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes igPop { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+@keyframes igUp { from { transform: translateY(100%); } to { transform: none; } }
+
+/* ---------- Seçenek sayfası ---------- */
+.ig-sheet {
+  width: min(400px, 100%);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  animation: igPop 0.16s ease-out;
+  outline: none;
+}
+.ig-sheet__grip { display: none; }
+.ig-sheet__title {
+  padding: 16px 20px 12px; text-align: center; font-size: 13px; font-weight: 600; color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.ig-sheet__list { margin: 0; padding: 0; list-style: none; }
+.ig-sheet__list li + li { border-top: 1px solid var(--border); }
+.ig-sheet__item {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; min-height: 50px; padding: 12px 18px;
+  font-size: 14.5px; font-weight: 600; color: var(--text); background: none; border: 0;
+  text-align: center; cursor: pointer;
+}
+.ig-sheet__item span { display: flex; flex-direction: column; align-items: center; }
+.ig-sheet__item small { font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+.ig-sheet__item:hover, .ig-sheet__item:focus-visible { background: var(--surface-2); outline: none; }
+.ig-sheet__item.is-danger { color: #ed4956; font-weight: 700; }
+:root[data-theme='dark'] .ig-sheet__item.is-danger { color: #ff6b78; }
+.ig-sheet__cancel { font-weight: 500; color: var(--text-soft); }
+
+@media (max-width: 640px) {
+  .ig-layer:not(.ig-layer--center) { align-items: flex-end; padding: 0; }
+  .ig-layer:not(.ig-layer--center) .ig-sheet {
+    width: 100%; border-radius: 18px 18px 0 0; animation: igUp 0.2s ease-out;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .ig-sheet__grip { display: block; width: 40px; height: 4px; margin: 8px auto 2px; border-radius: 4px; background: var(--border-strong); }
+  .ig-sheet__item { justify-content: flex-start; text-align: left; min-height: 54px; padding: 14px 20px; }
+  .ig-sheet__item span { align-items: flex-start; }
+}
+
+/* ---------- Onay penceresi ---------- */
+.ig-confirm {
+  width: min(400px, 100%);
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: igPop 0.16s ease-out;
+  outline: none;
+}
+.ig-confirm__body { padding: 28px 26px 22px; text-align: center; }
+.ig-confirm__body h2 { font-size: 19px; color: var(--text); margin-bottom: 8px; }
+.ig-confirm__body p { font-size: 14px; line-height: 1.5; color: var(--text-soft); }
+.ig-confirm__error { margin-top: 10px; color: var(--danger) !important; font-weight: 600; }
+.ig-confirm__actions { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+.ig-confirm__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 50px; padding: 12px; background: none; border: 0; cursor: pointer;
+  font-size: 14.5px; font-weight: 500; color: var(--text);
+}
+.ig-confirm__btn + .ig-confirm__btn { border-top: 1px solid var(--border); }
+.ig-confirm__btn:hover:not(:disabled), .ig-confirm__btn:focus-visible { background: var(--surface-2); outline: none; }
+.ig-confirm__btn.is-danger { color: #ed4956; font-weight: 700; }
+:root[data-theme='dark'] .ig-confirm__btn.is-danger { color: #ff6b78; }
+.ig-confirm__btn.is-primary { color: var(--accent-ink); font-weight: 700; }
+.ig-confirm__btn:disabled { opacity: 0.6; cursor: default; }
+.spinner--sm { width: 14px; height: 14px; border-width: 2px; }
+
+/* Gönderi kartındaki "⋯" düğmesi: eski yerinde, rahat dokunulur */
+.spost__more { width: 36px; height: 36px; }
+.spost__pin {
+  display: inline-flex; align-items: center; gap: 5px; margin: 0 16px -4px; padding-top: 10px;
+  font-size: 12.5px; font-weight: 700; color: var(--muted);
+}
+
+/* ---------- Fotoğraf kutusu: doğal oran, boş/bulanık şerit yok ---------- */
+.pcar { background: var(--surface-2); }
+/* Gönderi fotoğrafı: kırpma yok (contain) + kenarlarda aynı fotoğrafın bulanığı (social.css .pcar__slide::before) */
+.pcar__track { max-height: none; }
+.pcar__slide img { width: 100%; height: 100%; object-fit: contain; }
+/* Masaüstü (≥900px): akış sütunundaki her parça ve gönderi detayı tek bir --feed-w (678px) sütunda ortalı ve aynı hizada.
+   Fotoğraf kutusunun en-boy oranı sabit: genişlik × (--pcar-h-n / --pcar-w-n) / oran (masaüstü oranı 3:4…1.91:1);
+   kutu genişledikçe yükseklik orantılı artar (akış, detay ve "yeni gönderi" önizlemesi aynı kural).
+   Kutuyu ≤%12 kırpmayla doldurabilen fotoğraf cover (center 40%) ile doldurur (PhotoCarousel .pcar__slide--fill);
+   çok uzunlar (9:16) contain + bulanık. Telefon görünümüne dokunmaz. */
+@media (min-width: 900px) {
+  :root { --feed-w: 678px; --pcar-h-n: 574; --pcar-w-n: 638; }
+  .feed-col { width: 100%; max-width: var(--feed-w); justify-self: center; }
+  .feed-col > * { box-sizing: border-box; width: 100%; max-width: 100%; margin-inline: 0; }
+  .postpage { max-width: var(--feed-w); }
+  .pcar { container-type: inline-size; }
+  .pcar__track { aspect-ratio: auto !important; height: calc(100cqw * var(--pcar-h-n) / var(--pcar-w-n) / var(--rd, 1)); }
+  .pcar__slide--fill::before { display: none; }
+  .pcar__slide--fill img { object-fit: cover; object-position: center 40%; }
+}
+
+/* ---------- Gönderi kartı ekleri ---------- */
+.spost__loc { display: inline-flex !important; align-items: center; gap: 3px; font-size: 12px !important; color: var(--text-soft) !important; }
+.spost__edited { color: var(--muted); }
+.spost__with { display: flex; align-items: flex-start; gap: 6px; margin: -2px 16px 10px; font-size: 13px; color: var(--muted); }
+.spost__with svg { flex: none; margin-top: 2px; }
+.spost__with a { color: var(--text); font-weight: 700; }
+.spost__with a:hover { text-decoration: underline; }
+.spost__tagbtn {
+  position: absolute; left: 12px; bottom: 12px; z-index: 3; display: grid; place-items: center;
+  width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(15, 23, 42, .78); color: #fff; cursor: pointer;
+}
+.spost__tagchips { position: absolute; left: 50px; right: 12px; bottom: 12px; z-index: 3; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.spost__tagchips a { display: inline-block; padding: 6px 10px; border-radius: 8px; background: rgba(15, 23, 42, .82); color: #fff; font-size: 12.5px; font-weight: 700; }
+
+/* Tepki özeti */
+.pstats__likes--btn { border: 0; background: none; padding: 2px 4px 2px 0; color: var(--muted); font-size: 13px; cursor: pointer; border-radius: 6px; }
+.pstats__likes--btn:hover { color: var(--accent-ink); text-decoration: underline; }
+.pstats__rx { display: inline-flex; }
+.pstats__rx span {
+  display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: -5px; font-size: 12px; line-height: 1;
+  border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 2px var(--surface);
+}
+.pstats__rx span:first-child { margin-left: 0; }
+.pstats__only { font-weight: 500; color: var(--muted); margin-left: 4px; }
+
+/* Tepki seçici */
+.react { position: relative; display: inline-flex; }
+.react__emoji { font-size: 21px; line-height: 1; }
+.react__bar {
+  position: absolute; left: -6px; bottom: calc(100% + 8px); z-index: 40;
+  display: flex; gap: 2px; padding: 6px 8px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+  animation: rxIn .16s ease-out;
+}
+@keyframes rxIn { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+.react__opt { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; border-radius: 50%; cursor: pointer; transition: transform .14s ease; }
+.react__opt span { font-size: 28px; line-height: 1; }
+.react__opt small {
+  position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap;
+  padding: 3px 8px; border-radius: 999px; background: #111827; color: #fff; font-size: 11px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .12s;
+}
+.react__opt:hover, .react__opt:focus-visible { transform: translateY(-6px) scale(1.22); outline: none; }
+.react__opt:hover small, .react__opt:focus-visible small { opacity: 1; }
+.react__opt.is-on { background: var(--surface-2); }
+@media (max-width: 420px) { .react__opt { width: 40px; height: 40px; } .react__opt span { font-size: 25px; } .react__bar { padding: 5px 6px; } }
+
+/* Kişi listesi (tepkiler, takipçiler, öneriler) */
+.rx-tabs { display: flex; gap: 6px; overflow-x: auto; margin: -4px 0 12px; padding-bottom: 4px; scrollbar-width: none; }
+.rx-tabs button { flex: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-soft); font-weight: 700; font-size: 13px; cursor: pointer; }
+.rx-tabs button.is-on { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.ulist { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.ulist__item { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 10px; color: var(--text); }
+.ulist__item:hover { background: var(--surface-2); }
+.ulist__av { position: relative; flex: none; }
+.ulist__rx { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); font-size: 13px; box-shadow: 0 0 0 2px var(--surface); }
+.ulist__txt { display: flex; flex-direction: column; min-width: 0; }
+.ulist__txt strong { font-size: 14.5px; }
+.ulist__txt small { color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Şikâyet formu */
+.report-form { display: grid; gap: 12px; }
+.report-form__list { display: grid; gap: 6px; }
+.report-form__opt { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px; }
+.report-form__opt:hover { background: var(--surface-2); }
+.report-form__opt.is-on { border-color: var(--accent-ink); background: var(--blue-50); }
+.report-form__opt input { accent-color: var(--accent-ink); }
+.report-form__label { font-weight: 700; font-size: 13.5px; }
+.report-form textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 10px; font: inherit; resize: vertical; background: var(--surface); color: var(--text); }
+.comments__off { display: flex; align-items: center; gap: 6px; margin: 0; padding: 10px 16px 14px; color: var(--muted); font-size: 13px; }
+
+/* Hikâye ekle: tek giriş noktası, rahat dokunulur "+" */
+.rail__plus { width: 26px !important; height: 26px !important; right: -2px !important; bottom: -2px !important; background: var(--accent-ink) !important; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.rail__plus::before { content: ''; position: absolute; inset: -10px; border-radius: 50%; }
+.rail__plus:hover { transform: scale(1.08); }
+span.rail__ring.rail__ring--me { background: var(--border-strong); }
+
+/* Hikâye izleyicinin üstünde açılan pencereler */
+body:has(.sv) .modal-overlay, body:has(.sv) .ig-layer { z-index: 2100; }
+/* Hikâye editörü (.sed), fotoğraf kırpma (.pce) ve büyük görüntüleyici (.lb) tam ekran katmanlardır; içinden açılan pencereler (şarkı seçici, onay, kişi seçici…) ARKADA KALMASIN. */
+body:has(.sed) .modal-overlay, body:has(.lb) .modal-overlay,
+body:has(.sed) .ig-layer { z-index: 2100; }
+body:has(.sed) .shm-layer { z-index: 2100; }

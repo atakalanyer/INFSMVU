@@ -1,0 +1,118 @@
+/* =========================================================================
+   Giriş / kayıt / parola sıfırlama / çıkış / ilk adımlar (yalnızca görünüm)
+   ========================================================================= */
+
+/* Adım göstergesi */
+.auth-steps { display: flex; align-items: center; gap: 6px; margin: 0 0 20px; padding: 0; list-style: none; counter-reset: s; }
+.auth-steps li { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.auth-steps li:not(:last-child)::after { content: ''; flex: 1; height: 2px; min-width: 12px; border-radius: 2px; background: var(--border); }
+.auth-steps li.is-done:not(:last-child)::after { background: var(--success); }
+.auth-steps__dot { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--border-strong); background: var(--surface); font-size: 12px; color: var(--muted); transition: background .2s, border-color .2s, color .2s; }
+.auth-steps li.is-current { color: var(--ink); }
+.auth-steps li.is-current .auth-steps__dot { border-color: var(--accent-ink); color: var(--accent-ink); box-shadow: 0 0 0 4px var(--blue-50); }
+.auth-steps li.is-done .auth-steps__dot { background: var(--success); border-color: var(--success); color: #fff; }
+.auth-steps__label { white-space: nowrap; }
+@media (max-width: 400px) { .auth-steps li:not(.is-current) .auth-steps__label { display: none; } }
+
+/* Okul e-postası notu, geçiş bağlantısı, geri */
+.auth-note { display: flex; align-items: flex-start; gap: 8px; margin: -6px 0 18px; padding: 10px 12px; border-radius: 12px; background: var(--blue-50); color: var(--text-soft); font-size: 13px; line-height: 1.45; }
+.auth-note svg { flex: none; margin-top: 1px; color: var(--accent-ink); }
+.auth-note b { color: var(--text); font-weight: 700; }
+.auth-switch { margin: 14px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
+.auth-switch .link-btn { font-weight: 700; min-height: 32px; }
+.auth-back { display: inline-flex; align-items: center; gap: 2px; min-height: 40px; font-weight: 700; }
+
+/* E-posta önerisi */
+.email-suggest {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 8px 12px; min-height: 40px;
+  border: 1px dashed var(--accent-ink); border-radius: 10px; background: var(--blue-50); color: var(--text); font-size: 13px; cursor: pointer; text-align: left;
+  animation: fadeUp .2s ease-out both;
+}
+.email-suggest svg { flex: none; color: var(--accent-ink); }
+.email-suggest b { color: var(--accent-ink); word-break: break-all; }
+.email-suggest:hover { background: var(--blue-100); }
+
+/* Caps Lock */
+.field__caps { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: 12.5px; font-weight: 700; color: var(--gold); }
+
+/* Parola gücü */
+.pw-meter { margin-top: 8px; display: grid; gap: 6px; }
+.pw-meter__bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.pw-meter__bar i { height: 5px; border-radius: 4px; background: var(--border); transition: background .25s; }
+.pw-meter--bad .pw-meter__bar i.is-on { background: var(--danger); }
+.pw-meter--mid .pw-meter__bar i.is-on { background: var(--gold); }
+.pw-meter--good .pw-meter__bar i.is-on { background: #3b82c4; }
+.pw-meter--great .pw-meter__bar i.is-on { background: var(--success); }
+.pw-meter__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; font-size: 12.5px; }
+.pw-meter__row strong { color: var(--text-soft); }
+.pw-meter__row small { color: var(--muted); }
+.pw-meter__rules { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--muted); }
+.pw-meter__rules li { display: inline-flex; align-items: center; gap: 4px; }
+.pw-meter__rules li.is-ok { color: var(--success); font-weight: 600; }
+.pw-match { display: flex; align-items: center; gap: 5px; margin: 6px 0 0; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.pw-match.is-ok { color: var(--success); }
+
+/* Doğrulama kodu */
+.otp__cell { transition: border-color .15s, box-shadow .15s, transform .12s; }
+.otp__cell:not(:placeholder-shown):not([value='']) { border-color: var(--border-strong); }
+.otp--ok .otp__cell { border-color: var(--success) !important; background: var(--success-bg); }
+.otp--error { animation: shakeX .38s ease; }
+@keyframes shakeX { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.otp-step__ttl { margin: 10px 0 2px; text-align: center; font-size: 13px; color: var(--muted); }
+.otp-step__ttl b { color: var(--text); font-variant-numeric: tabular-nums; }
+.otp-step__ttl.is-low b { color: var(--danger); }
+.otp-step .otp-step__resend { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; }
+.resend-ring { position: relative; display: inline-grid; place-items: center; width: 36px; height: 36px; }
+.resend-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.resend-ring circle { fill: none; stroke: var(--border); stroke-width: 3; }
+.resend-ring .resend-ring__val { stroke: var(--accent-ink); stroke-linecap: round; stroke-dasharray: 94.25; transition: stroke-dashoffset 1s linear; }
+.resend-ring b { position: relative; font-size: 12px; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+.otp-step__help { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 10px 0 0; font-size: 12.5px; color: var(--muted); text-align: center; }
+
+/* Başarı */
+.success-step__icon { animation: popIn .45s cubic-bezier(.2, .9, .3, 1.4) both; }
+@keyframes popIn { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.success-step__bar { display: block; width: 160px; height: 4px; margin: 16px auto 0; border-radius: 4px; background: var(--border); overflow: hidden; }
+.success-step__bar i { display: block; height: 100%; width: 100%; background: var(--success); transform-origin: left; animation: barFill 1.5s ease-out both; }
+@keyframes barFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Giriş ekranı: telefonda rahat dokunma ve güvenli alan */
+.auth-card__tabs button { min-height: 44px; }
+@media (max-width: 768px) {
+  .auth__panel { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  .auth-card { padding: 22px 18px; }
+}
+
+/* Çıkış perdesi */
+.leave-veil {
+  position: fixed; inset: 0; z-index: 3000; display: grid; place-content: center; justify-items: center; gap: 14px;
+  background: var(--bg); color: var(--text); font-weight: 700; animation: softIn .3s ease-out both;
+}
+
+/* İlk adımlar (onboarding) */
+.onb { padding: 18px; background: linear-gradient(150deg, var(--blue-50), var(--surface) 60%); border-color: var(--blue-200); }
+:root[data-theme='dark'] .onb { background: linear-gradient(150deg, #2b2240, var(--surface) 60%); border-color: var(--border); }
+.onb__head { display: flex; align-items: flex-start; gap: 10px; }
+.onb__head > div { flex: 1; }
+.onb__head h2 { font-size: 18px; color: var(--ink); }
+.onb__head p { margin-top: 4px; font-size: 13.5px; color: var(--text-soft); }
+.onb__x { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.onb__x:hover { background: var(--surface-2); color: var(--text); }
+.onb__bar { height: 8px; margin-top: 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+.onb__bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--blue-500), var(--success)); transition: width .6s cubic-bezier(.2, .8, .2, 1); }
+.onb__count { margin: 6px 0 10px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.onb__steps { display: grid; gap: 6px; margin: 0 0 10px; padding: 0; list-style: none; }
+.onb__step { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); transition: border-color .15s, transform .12s; }
+.onb__step:hover { border-color: var(--blue-400); }
+.onb__step:active { transform: scale(.99); }
+.onb__steps li.is-done .onb__step { opacity: .7; pointer-events: none; }
+.onb__ic { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--surface-2); color: var(--accent-ink); }
+.onb__steps li.is-done .onb__ic { background: var(--success); color: #fff; }
+.onb__txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.onb__txt strong { font-size: 14px; }
+.onb__txt small { font-size: 12.5px; color: var(--muted); }
+.onb__steps li.is-done .onb__txt strong { text-decoration: line-through; text-decoration-color: var(--success); }
+
+/* Parola göster/gizle: 44px dokunma alanı (alan yüksekliği değişmez) */
+.field__toggle { width: 44px; height: 44px; right: 2px; border-radius: 10px; }
+.field__control input[type='password'], .field__control input[type='text'][autocomplete$='password'] { padding-right: 48px; }

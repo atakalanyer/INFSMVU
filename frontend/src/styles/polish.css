@@ -1,0 +1,207 @@
+/* =============================================================================
+   polish.css — DÜZELTME VE CİLA TURU (en son yüklenir)
+   1) Başlık kartları (hero): zemin + yazı rengi jetonlarla birlikte yönetilir.
+      Kural: koyu zemin → açık yazı. Kart zemini ds.css'teki `.card` tarafından
+      ezilmesin diye seçiciler `.card` ile birlikte yazılır.
+   ============================================================================= */
+:root {
+  --hero-bg: var(--grad-hero);
+  --hero-ink: #ffffff;                       /* başlık */
+  --hero-text: rgba(255, 255, 255, 0.9);     /* açıklama */
+  --hero-soft: rgba(255, 255, 255, 0.78);    /* küçük yazı */
+  --hero-chip-bg: rgba(255, 255, 255, 0.14);
+  --hero-chip-bd: rgba(255, 255, 255, 0.3);
+  --hero-chip-ink: #ffffff;
+  --hero-accent: #f7d98b;                    /* sayılar / slogan (altın) */
+  --hero-line: rgba(255, 255, 255, 0.18);
+}
+
+.events-hero, .events-hero.card, .clubs-hero, .clubs-hero.card {
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  border: 0;
+  box-shadow: var(--e2);
+}
+.events-hero h1, .clubs-hero h1 { color: var(--hero-ink); }
+.events-hero p, .clubs-hero p { color: var(--hero-text); }
+.events-hero .page-motto, .clubs-hero .page-motto, .ph .page-motto { color: var(--hero-accent); }
+.events-hero__tag, .clubs-hero .events-hero__tag {
+  background: var(--hero-chip-bg);
+  border: 1px solid var(--hero-chip-bd);
+  color: var(--hero-chip-ink);
+}
+.events-hero__stats { border-top-color: var(--hero-line); flex-wrap: wrap; row-gap: 14px; }
+.events-hero__stats strong { color: var(--hero-accent); }
+.events-hero__stats span { color: var(--hero-soft); }
+.clubs-hero .btn--outline, .events-hero .btn--outline { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.34); }
+.clubs-hero .btn--primary, .events-hero .btn--primary { background: #fff; color: var(--brand-ink); border-color: transparent; }
+
+/* Yeni sayfa başlığı (.ph) aynı jetonlarla */
+.ph { background: var(--hero-bg); color: var(--hero-ink); }
+.ph h1 { color: var(--hero-ink); }
+.ph p { color: var(--hero-text); }
+.ph__eyebrow { opacity: 1; color: var(--hero-soft); }
+
+/* ---------- Kontrast düzeltmeleri (scripts/kontrast-testi.mjs bulguları) ---------- */
+:root {
+  --faint: #606c86;                 /* eski #8b96ad: beyazda 2.97:1 idi → 4.5:1 üstü */
+  --text-muted: var(--muted);       /* tanımsızdı; eski dosyalar #5b6b85'e düşüyordu */
+  --gold-ink: #7c5210;              /* altın zemin üstünde okunur altın yazı */
+  --danger-solid: #c0392b;          /* dolu kırmızı düğme zemini (iki temada da beyaz yazı) */
+  /* Kategori/durum yazıları kendi açık zeminlerinde ≥ 4.5:1 */
+  --cat-event: #0b716c;
+  --cat-question: #126b33;
+  --cat-ann: #8a5a12;
+  --warning: #8a5a12;
+  --info: #1f56d6;
+}
+:root[data-theme='dark'] {
+  --faint: #8b98b1;                 /* eski #73819c: 4.33:1 idi */
+  --gold-ink: #f2c35b;
+}
+.foundations span { color: var(--gold-ink); }
+.btn--danger, .btn.btn--danger { background: var(--danger-solid); border-color: var(--danger-solid); color: #fff; }
+.btn--danger:hover:not(:disabled) { background: #a02f23; filter: none; }
+.events-card__all { font-size: 12px; font-weight: 700; color: var(--accent-ink); }
+.event-card__date-pill { color: var(--accent-ink); }
+.reels__empty h2, .reels__empty h3, .reels__empty p { color: #fff; }
+.fh__date, .fh__notice-txt small, .fh__notice-x { color: rgba(255, 255, 255, 0.92); }
+.fh__sub { color: rgba(255, 255, 255, 0.9); }
+
+/* ---------- Kayma / kesilme önleme (scripts/yerlesim-testi.mjs bulguları) ----------
+   Kök neden: tek satırlık (nowrap) düğme/segment yazıları dar kapsayıcıda daralıp kırpılıyordu.
+   İlke: düğme yazısı gerekirse ikinci satıra geçer (asla kırpılmaz); segment/sekme/çipler daralmaz,
+   sığmazlarsa kendi kapsayıcılarında yatay kaydırılır; seçili hap her zaman kendi düğmesinin üstündedir. */
+.btn { white-space: normal; text-wrap: balance; line-height: 1.2; min-width: 0; }
+.btn > .ico, .btn > svg { flex: none; }
+.seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.seg::-webkit-scrollbar { display: none; }
+.seg button, .seg a, .nb-seg button, .nb-chip, .oa-chip, .oa-tab, .doc-chip, .set-tabs a, .tabs__item, .ptabs__item, .feed-tabs button { flex-shrink: 0; white-space: nowrap; }
+.legal__bar { flex-wrap: wrap; gap: 8px 12px; }
+.legal__bar > * { min-width: 0; }
+/* (Profil düğmeleri telefonda: profile.css sonundaki .pf-cta kuralları — burada 2 sütuna zorlamak ikonları alt satıra dağıtıyordu) */
+
+/* ---------- Geri bildirim 2.0 ---------- */
+.fb-count { justify-self: end; margin-top: -8px; }
+.fb-opts { display: grid; gap: 8px; margin: 0; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); }
+.fb-opt { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.fb-opt input { margin-top: 3px; flex: none; width: 18px; height: 18px; accent-color: var(--brand); }
+.fb-opt > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fb-opt strong { font-size: 14px; color: var(--ink); }
+.fb-opt small { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.fb-opt.is-disabled { cursor: default; }
+.fb-opt.is-disabled strong { color: var(--muted); }
+.fb-submit { justify-self: start; }
+.fb-mine li.is-hl { background: var(--brand-soft); border-radius: 12px; padding: 10px; }
+.fb-mine__head { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.fb-reply { display: flex; gap: 6px; align-items: flex-start; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); color: var(--text); }
+.adm-fb__bar { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 760px) { .adm-fb__bar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .adm-fb__bar input { grid-column: 1 / -1; } }
+.adm-fb__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.adm-fb__body { min-width: 0; flex: 1; }
+.adm-fb__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.adm-fb__msg { white-space: pre-wrap; overflow-wrap: anywhere; }
+.adm-fb__reply { padding: 8px 10px; border-radius: 10px; background: var(--surface-2); }
+.adm-fb__replybox { display: flex; gap: 8px; align-items: flex-end; margin-top: 8px; flex-wrap: wrap; }
+.adm-fb__replybox textarea { flex: 1 1 240px; min-width: 0; margin: 0; }
+.adm-fb__legacy { margin-top: 12px; }
+.adm-fb__legacy summary { cursor: pointer; font-weight: 650; padding: 8px 0; }
+/* Marka bloğu (logo + Latin harfli ad) Arapçada da aynalanmaz; RTL'de yazı kırpılıyordu */
+.brand-lockup, .brand-lockup * { direction: ltr; unicode-bidi: isolate; font-family: 'Inter Variable', Inter, system-ui, sans-serif; }
+/* Seçili çip: üzerine gelince (hover) açık zemine dönüp beyaz yazıyı okunmaz yapıyordu */
+.chip.chip--active, .chip.chip--active:hover { background: var(--brand-navy); color: #fff; }
+:root[data-theme='dark'] .chip.chip--active, :root[data-theme='dark'] .chip.chip--active:hover { background: var(--brand); color: #fff; }
+
+/* ---------- Açılır pencereler: uzun içerik kayar, klavye/çentik/alt çubukta taşmaz ---------- */
+.modal { max-height: min(calc(100dvh - 32px), calc(var(--vvh, 100dvh) - 24px)); }
+.modal__body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.modal-overlay { padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); overscroll-behavior: contain; }
+@media (max-width: 640px) {
+  .modal-overlay { padding: env(safe-area-inset-top) 0 0; }
+  .modal { max-height: min(92dvh, calc(var(--vvh, 100dvh) - 8px)); }
+  .modal__body { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+}
+
+/* Ayarlar > Görünüm: tema önizlemesi düğme içinde genişliği 0'a düşüyordu (boş kutu görünüyordu) */
+.set-theme { align-items: stretch; }
+.set-theme__pv { width: 100%; align-self: stretch; flex: none; }
+.set-theme__lb { justify-content: flex-start; }
+/* Öğrenci Alanım sekmeleri telefonda tek satıra sığsın */
+@media (max-width: 440px) {
+  .oa-tabs { gap: 2px; padding: 3px; }
+  .oa-tab { flex: 1 1 auto; padding: 0 8px; font-size: 13px; gap: 0; }
+  .oa-tab .ico { display: none; }
+}
+/* Giriş tanıtım alanı: fotoğraf üstündeki başlık ds.css'in koyu başlık rengini alıyordu (okunmuyordu) */
+.auth__hero, .auth__hero h1, .auth__hero-body h1 { color: #fff; }
+.auth__hero-body h1 { text-shadow: 0 2px 18px rgba(0, 0, 0, .35); }
+.auth__stats strong { color: #fff; }
+.auth__stats span { color: rgba(255, 255, 255, .88); }
+/* Giriş sayfası marka bloğu: tablette uzun üniversite adı kırpılıyordu → gerekirse iki satır */
+.auth__brand .brand-lockup, .auth__brand .brand-lockup__text { min-width: 0; max-width: 100%; overflow: visible; }
+.auth__brand .brand-lockup__text > span:first-child { white-space: normal !important; overflow-wrap: anywhere; line-height: 1.25; }
+
+/* =====================================================================
+   TEK-PROMPT turu (Aralık 2026)
+   ===================================================================== */
+
+/* 1) Koyu temada adın üstünden geçen açık şerit: kurucu rozetinin parıltısı (::after) rozetin DIŞINA
+   taşıyordu (gönderi kartında rozet overflow:visible). Açık temada beyaz zeminde görünmüyordu.
+   Kök çözüm: parıltı katmanı artık hareket etmez, rozetin içini tam kaplar (inset:0) ve yalnızca arka plan
+   konumu kayar → hiçbir yerde rozet sınırını aşamaz (overflow değerinden bağımsız). */
+.founder-badge, .streak-card__badge { isolation: isolate; }
+.founder-badge::after, .streak-card__badge::after {
+  inset: 0; left: 0; width: auto; border-radius: inherit; z-index: 0;
+  background: linear-gradient(100deg, transparent 0%, transparent 35%, rgba(255, 255, 255, .7) 50%, transparent 65%, transparent 100%) no-repeat;
+  background-size: 300% 100%; background-position: 150% 0;
+  animation: badgeShineIn 5.5s ease-in-out 1.2s infinite;
+}
+.founder-badge > *, .streak-card__badge > * { position: relative; z-index: 1; }
+@keyframes badgeShineIn { 0%, 72% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .founder-badge::after, .streak-card__badge::after { animation: none; background: none; } }
+:root[data-hareket='az'] .founder-badge::after, :root[data-hareket='az'] .streak-card__badge::after { animation: none; background: none; }
+
+/* 2b) "+ Paylaş" seçimi (layout/ShareMenu.jsx): masaüstünde düğmenin yanında küçük menü, telefonda alttan sayfa */
+.shm-layer { position: fixed; inset: 0; z-index: 320; background: rgba(8, 14, 28, .45); display: flex; align-items: flex-end; justify-content: center; animation: dsFade .18s var(--ease); }
+.shm-layer--pop { background: transparent; display: block; }
+.shm { background: var(--surface); color: var(--ink); border: 1px solid var(--border); box-shadow: var(--e3); outline: none; }
+.shm--pop { position: fixed; border-radius: 18px; padding: 8px; animation: dsPop .16s var(--ease); }
+.shm--sheet { width: 100%; max-width: 520px; border-radius: 22px 22px 0 0; padding: 8px 12px calc(14px + env(safe-area-inset-bottom)); animation: shmUp .24s var(--ease); }
+@keyframes shmUp { from { transform: translateY(24px); opacity: 0; } }
+.shm__grip { display: block; width: 40px; height: 4px; border-radius: 4px; background: var(--border); margin: 4px auto 8px; }
+.shm__title { margin: 4px 10px 8px; font-size: 13px; font-weight: 700; color: var(--text-soft); }
+.shm__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.shm__item { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px; border: 0; border-radius: 12px; background: transparent; color: inherit; text-align: start; cursor: pointer; font: inherit; }
+.shm__item:hover, .shm__item:focus-visible { background: var(--surface-2); outline: none; }
+.shm__item:focus-visible { box-shadow: 0 0 0 2px rgba(var(--brand-rgb), .45); }
+.shm__ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--brand-soft); color: var(--brand-ink); }
+.shm__item--project .shm__ico { background: rgba(37, 99, 235, .12); color: #1d4ed8; }
+.shm__item--club .shm__ico { background: rgba(124, 58, 237, .12); color: #6d28d9; }
+:root[data-theme='dark'] .shm__item--project .shm__ico { background: rgba(96, 165, 250, .16); color: #93c5fd; }
+:root[data-theme='dark'] .shm__item--club .shm__ico { background: rgba(167, 139, 250, .16); color: #c4b5fd; }
+:root[data-theme='dark'] .shm__ico { color: var(--brand-3, #f08a9b); }
+.shm__txt { display: grid; gap: 2px; min-width: 0; }
+.shm__txt strong { font-size: 15px; font-weight: 650; }
+.shm__txt small { font-size: 12.5px; color: var(--text-soft); line-height: 1.35; }
+.shm__cancel { display: block; width: 100%; margin-top: 8px; padding: 12px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--ink); font: inherit; font-weight: 650; cursor: pointer; }
+
+/* 3) Kulübüm menü bölümü (yalnız temsilci) */
+.sb__group--rep .sb__group-label { color: var(--cat-club, #7c3aed); }
+.mm__group--rep h3 { color: var(--cat-club, #7c3aed); }
+
+/* 3) Yönetim: temsilci başvuruları */
+.adm-sub { display: flex; align-items: center; gap: 8px; margin: 14px 0 6px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.adm-reps { display: grid; gap: 8px; margin-bottom: 8px; }
+
+/* 6) Geri bildirim: hata + tekrar dene, yönetimde gönderilemeyenler */
+.fb-error { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 4px 0 10px; }
+.fb-error .field__error { margin: 0; }
+.adm-fb__failed { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.adm-fb__failed > span { flex: 1 1 220px; }
+
+/* 7) Asistan: cevabın altındaki soru menüsü */
+.ast__sugg--inline { margin-top: 8px; justify-content: flex-start; }
+
+/* 8) Giriş sayfası: kayıt formu uzayınca sayaçlar fotoğrafın açık bölgesine denk geliyordu → koyu zemin + gölge */
+.auth__stats { position: relative; border-radius: 14px; padding: 10px 12px; background: rgba(10, 18, 36, .66); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.auth__stats strong, .auth__stats span { text-shadow: 0 1px 2px rgba(0, 0, 0, .45); }

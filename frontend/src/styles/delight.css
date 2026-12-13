@@ -1,0 +1,95 @@
+/* =========================================================================
+   Canlılık: günlük seri, kutlamalar, okul kimliği arka planları, sayfa süslemeleri, robot asistan
+   Yalnızca transform / opacity ile hareket; "hareketi azalt" açıksa sade.
+   ========================================================================= */
+
+/* ---------------- Günlük seri kartı ---------------- */
+.streak-card { position: relative; padding: 16px 16px 14px; overflow: hidden; isolation: isolate; }
+.streak-card::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; opacity: .9;
+  background: radial-gradient(120% 90% at 0% 0%, rgba(246, 201, 94, .22), transparent 55%),
+              radial-gradient(90% 80% at 100% 100%, rgba(155, 28, 49, .10), transparent 60%);
+}
+.streak-card--off::before { background: radial-gradient(120% 90% at 0% 0%, rgba(120, 140, 170, .12), transparent 55%); }
+.streak-card--risk::before { background: radial-gradient(120% 90% at 0% 0%, rgba(225, 67, 95, .18), transparent 55%); }
+:root[data-theme='dark'] .streak-card::before { opacity: .55; }
+.streak-card__top { display: flex; align-items: center; gap: 14px; }
+.streak-card__flame { position: relative; flex: none; display: grid; place-items: center; width: 62px; height: 72px; }
+.streak-card__n {
+  position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
+  min-width: 26px; padding: 1px 6px; border-radius: 999px; background: var(--surface); color: var(--ink);
+  font-size: 13px; font-weight: 800; text-align: center; box-shadow: 0 2px 8px rgba(0, 0, 0, .15); font-variant-numeric: tabular-nums;
+}
+.streak-card__txt { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.streak-card__txt strong { font-size: 16px; color: var(--ink); }
+.streak-card__txt p { font-size: 13.5px; line-height: 1.45; color: var(--text-soft); }
+.streak-card--risk .streak-card__txt strong { color: var(--accent-ink); }
+.streak-card__badge {
+  justify-self: start; display: inline-flex; align-items: center; gap: 5px; margin-top: 3px; padding: 3px 10px;
+  border-radius: 999px; background: var(--gold-bg); color: var(--gold); font-size: 12px; font-weight: 800; position: relative; overflow: hidden;
+}
+.streak-card__badge::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .7), transparent);
+  animation: badgeShine 4.5s ease-in-out infinite;
+}
+@keyframes badgeShine { 0%, 70% { transform: translateX(0); } 100% { transform: translateX(420%); } }
+.streak-card__cta { flex: none; align-self: center; }
+
+.flame { width: 56px; height: 70px; overflow: visible; filter: drop-shadow(0 6px 10px rgba(225, 67, 95, .35)); }
+.flame__outer, .flame__inner { transform-origin: 50% 90%; transform-box: fill-box; }
+.flame--lit .flame__outer { animation: flick 1.6s ease-in-out infinite; }
+.flame--lit .flame__inner { animation: flick2 1.1s ease-in-out infinite; }
+.flame--waiting .flame__outer { animation: flick 2.6s ease-in-out infinite; }
+.flame--waiting { opacity: .8; }
+.flame--risk { animation: riskPulse 1.8s ease-in-out infinite; }
+.flame--off { filter: grayscale(1); opacity: .35; }
+@keyframes flick { 0%, 100% { transform: scale(1, 1) rotate(0deg); } 30% { transform: scale(.96, 1.05) rotate(-2deg); } 60% { transform: scale(1.03, .97) rotate(2deg); } }
+@keyframes flick2 { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.9, 1.08); opacity: .85; } }
+@keyframes riskPulse { 0%, 100% { opacity: .55; transform: scale(.94); } 50% { opacity: .9; transform: scale(1); } }
+
+.streak-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 14px 0 12px; padding: 0; list-style: none; }
+.streak-week li { display: grid; justify-items: center; gap: 4px; }
+.streak-week small { font-size: 11px; font-weight: 700; color: var(--muted); }
+.streak-week__dot {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  border: 2px dashed var(--border-strong); color: #fff; transition: transform .2s;
+}
+.streak-week li.is-done .streak-week__dot { border: 0; background: linear-gradient(135deg, #f6c95e, #e1435f 70%); box-shadow: 0 3px 8px rgba(225, 67, 95, .3); }
+.streak-week li.is-today .streak-week__dot { border-style: solid; border-color: var(--accent-ink); }
+.streak-week li.is-today small { color: var(--accent-ink); }
+.streak-week li.is-today.is-done .streak-week__dot { animation: dotPop .5s cubic-bezier(.2, .9, .3, 1.4) both; }
+.streak-week li.is-future .streak-week__dot { opacity: .45; }
+@keyframes dotPop { from { transform: scale(.5); } to { transform: scale(1); } }
+
+.streak-next__row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; font-weight: 700; color: var(--text-soft); margin-bottom: 6px; }
+.streak-next__row b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.streak-next__bar { height: 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+.streak-next__bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #f6c95e, #e1435f, #9b1c31); transform-origin: left; animation: barGrow .9s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.streak-next__max { font-size: 13px; font-weight: 700; color: var(--gold); }
+.streak-card__best { margin-top: 8px; font-size: 12px; color: var(--muted); }
+.streak-card__best b { color: var(--text-soft); }
+@media (max-width: 400px) {
+  .streak-card__top { flex-wrap: wrap; }
+  .streak-card__cta { width: 100%; justify-content: center; }
+  .streak-week__dot { width: 26px; height: 26px; }
+}
+
+/* ---------------- Kutlama parçacıkları ---------------- */
+.fx-layer { position: fixed; inset: 0; z-index: 4000; pointer-events: none; overflow: hidden; }
+.fx-layer i {
+  position: absolute; width: 8px; height: 12px; margin: -6px 0 0 -4px; border-radius: 2px; background: var(--c);
+  animation: fxFly 1.3s cubic-bezier(.15, .7, .3, 1) both; will-change: transform, opacity;
+}
+.fx-layer--sparkle i, .fx-layer--plane i { width: 6px; height: 6px; border-radius: 50%; animation-duration: .7s; }
+@keyframes fxFly {
+  0% { transform: translate(0, 0) rotate(0) scale(.6); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flame__outer, .flame__inner, .flame--risk, .streak-card__badge::after, .streak-next__bar i { animation: none !important; }
+  .fx-layer { display: none; }
+}

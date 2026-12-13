@@ -1,0 +1,138 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Supabase anon anahtarı herkese açık tasarlanmış bir anahtardır; Netlify gizli-anahtar taraması yanlış alarm vermesin
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY"
+
+# Doğrulama kodu fonksiyonları
+[[redirects]]
+  from = "/api/auth/otp/send"
+  to = "/.netlify/functions/otp-send"
+  status = 200
+
+[[redirects]]
+  from = "/api/auth/otp/verify"
+  to = "/.netlify/functions/otp-verify"
+  status = 200
+
+# Hesap işlemleri (Supabase)
+[[redirects]]
+  from = "/api/auth/eposta-durum"
+  to = "/.netlify/functions/eposta-durum"
+  status = 200
+
+[[redirects]]
+  from = "/api/auth/giris-baslat"
+  to = "/.netlify/functions/giris-baslat"
+  status = 200
+
+[[redirects]]
+  from = "/api/auth/giris-bitir"
+  to = "/.netlify/functions/giris-bitir"
+  status = 200
+
+[[redirects]]
+  from = "/api/auth/kayit"
+  to = "/.netlify/functions/kayit"
+  status = 200
+
+[[redirects]]
+  from = "/api/auth/parola-sifirla"
+  to = "/.netlify/functions/parola-sifirla"
+  status = 200
+
+[[redirects]]
+  from = "/api/auth/hesap-sil"
+  to = "/.netlify/functions/hesap-sil"
+  status = 200
+
+[[redirects]]
+  from = "/api/auth/kisi-engelle"
+  to = "/.netlify/functions/kisi-engelle"
+  status = 200
+
+# Anlık bildirim (web push)
+[[redirects]]
+  from = "/api/push/anahtar"
+  to = "/.netlify/functions/push-anahtar"
+  status = 200
+
+[[redirects]]
+  from = "/api/push/gonder"
+  to = "/.netlify/functions/push-gonder"
+  status = 200
+
+# E-posta bildirimi (veritabanı tetikleyicisi çağırır) ve paylaşım önizlemesi
+[[redirects]]
+  from = "/api/eposta-bildirim"
+  to = "/.netlify/functions/eposta-bildirim"
+  status = 200
+
+[[redirects]]
+  from = "/paylas/*"
+  to = "/.netlify/functions/paylas"
+  status = 200
+
+# Asistan (yapay zekâ) fonksiyonu
+[[redirects]]
+  from = "/api/asistan"
+  to = "/.netlify/functions/asistan"
+  status = 200
+
+# Netlify'da başka backend yok: diğer /api istekleri 404 döner, uygulama yerel demo verisine geçer
+[[redirects]]
+  from = "/api/muzik-ara"
+  to = "/.netlify/functions/muzik-ara"
+  status = 200
+
+[[redirects]]
+  from = "/api/*"
+  to = "/api-yok"
+  status = 404
+  force = true
+
+# React Router için tek sayfa yönlendirmesi
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Servis çalışanı ve manifest her zaman güncel kalsın
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Service-Worker-Allowed = "/"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+    Cache-Control = "no-cache"
+
+# ---------------------------------------------------------------------------
+# Güvenlik başlıkları (tüm sayfalar). İçerik Güvenlik Politikası (CSP): yalnızca bildiğimiz
+# adreslerden betik/görsel/medya/bağlantıya izin verir. CSP satırı public/_headers dosyasındadır (yalnızca yayında
+# geçerli olsun; geliştirme sunucusunun satır içi betiklerini bozmasın). Yeni bir dış adres eklenirse orayı güncelle.
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Permissions-Policy = "camera=(self), microphone=(), geolocation=(self), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+
+# Yüklenen dosyalar (hash'li) uzun süre önbellekte kalabilir
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

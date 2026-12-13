@@ -1,0 +1,115 @@
+/* =========================================================================
+   Koyu tema — tam siyah değil, derin lacivert. <html data-theme="dark"> ile etkinleşir.
+   ========================================================================= */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e1729;
+  --surface: #15223b;
+  --surface-2: #1a2a47;
+  --border: #263a5e;
+  --border-strong: #35507f;
+  --text: #e6ecf8;
+  --text-soft: #c6d1e6;
+  --muted: #a9b8d3;
+  --ink: #e6ecf8;
+  --accent-ink: #ff9bab;
+
+  --blue-50: #261b2e;
+  --blue-100: #33202f;
+  --blue-200: #5b2b40;
+  --success: #4fd1a1;
+  --success-bg: #12362c;
+  --danger: #ff8a7a;
+  --danger-bg: #3b1d1d;
+  --gold: #f2c35b;
+  --gold-bg: #3a3017;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme='dark'] body {
+  background:
+    radial-gradient(circle at 10% 10%, rgba(155, 28, 49, 0.16) 0%, transparent 38%),
+    radial-gradient(circle at 92% 8%, rgba(60, 90, 160, 0.20) 0%, transparent 42%),
+    radial-gradient(circle at 80% 90%, rgba(34, 58, 106, 0.28) 0%, transparent 50%),
+    #0e1729;
+  background-attachment: fixed;
+}
+:root[data-theme='dark'] .card { background: rgba(21, 34, 59, 0.92); border-color: rgba(120, 150, 210, 0.16); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); }
+
+/* Üst çubuk ve kenar menü */
+:root[data-theme='dark'] .topbar { background: rgba(14, 23, 41, 0.88); border-bottom-color: var(--border); }
+:root[data-theme='dark'] .sidebar { background: rgba(14, 23, 41, 0.6); border-right-color: var(--border); }
+:root[data-theme='dark'] .icon-btn { color: var(--text-soft); }
+:root[data-theme='dark'] .icon-btn:hover { background: var(--surface-2); }
+
+/* Düğmeler: lacivert düğmeler karanlıkta kaybolmasın → kurumsal bordo */
+:root[data-theme='dark'] .btn--primary { background: linear-gradient(135deg, #b3263c, #8c1d34); box-shadow: 0 4px 14px rgba(179, 38, 60, 0.35); }
+:root[data-theme='dark'] .btn--primary:hover:not(:disabled) { background: linear-gradient(135deg, #c8334a, #9b1c31); }
+:root[data-theme='dark'] .btn--primary:disabled { background: #34445f; color: #8fa0bd; }
+:root[data-theme='dark'] .btn--outline { background: transparent; color: var(--text); border-color: var(--border-strong); }
+:root[data-theme='dark'] .btn--outline:hover { background: var(--surface-2); border-color: #5a78b0; }
+:root[data-theme='dark'] .btn--ghost { color: var(--text-soft); }
+:root[data-theme='dark'] .btn--light { background: var(--surface-2); color: var(--text); }
+:root[data-theme='dark'] .chip { background: var(--surface-2); color: var(--text); }
+:root[data-theme='dark'] .chip--active { background: #b3263c; color: #fff; }
+:root[data-theme='dark'] .skill-pill, :root[data-theme='dark'] .tchat__row.is-mine .tchat__bubble, :root[data-theme='dark'] .adm-chart__col span { background: #2f4a82; }
+:root[data-theme='dark'] .adm-chart__col span { background: #6f8fd6; }
+
+/* Form alanları */
+:root[data-theme='dark'] input, :root[data-theme='dark'] textarea, :root[data-theme='dark'] select {
+  background: var(--surface-2); color: var(--text); border-color: var(--border-strong);
+}
+:root[data-theme='dark'] input::placeholder, :root[data-theme='dark'] textarea::placeholder { color: #7686a3; }
+:root[data-theme='dark'] input:focus, :root[data-theme='dark'] textarea:focus, :root[data-theme='dark'] select:focus { border-color: #6f8fd6; }
+
+/* Açılır paneller, modallar */
+:root[data-theme='dark'] .modal, :root[data-theme='dark'] .modal__panel, :root[data-theme='dark'] .user-menu__panel,
+:root[data-theme='dark'] .notif-panel, :root[data-theme='dark'] .notifications-dropdown, :root[data-theme='dark'] .assistant__panel {
+  background: var(--surface); color: var(--text); border-color: var(--border);
+}
+:root[data-theme='dark'] .modal__overlay, :root[data-theme='dark'] .modal-backdrop { background: rgba(4, 8, 18, 0.7); }
+
+/* Mesaj ve sohbet balonları */
+:root[data-theme='dark'] .tchat__bubble { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+:root[data-theme='dark'] .tchat__list { background: var(--surface); }
+:root[data-theme='dark'] .adm-row, :root[data-theme='dark'] .adm-stat { background: var(--surface); }
+
+/* Kurucu rozeti */
+:root[data-theme='dark'] .founder-badge { color: #3d2a00; background: linear-gradient(135deg, #f6d57c, #e8b43d); }
+
+/* Tablolar / ayırıcılar */
+:root[data-theme='dark'] hr, :root[data-theme='dark'] .divider { border-color: var(--border); }
+:root[data-theme='dark'] .adm-table th, :root[data-theme='dark'] .adm-table td { border-color: var(--border); }
+:root[data-theme='dark'] .legal__doc a { color: #ff9bab; }
+:root[data-theme='dark'] ::selection { background: #b3263c; color: #fff; }
+:root[data-theme='dark'] img { filter: none; }
+
+/* Duyuru kartı + rol rozetleri (koyu) */
+:root[data-theme='dark'] .ann-card { background: linear-gradient(180deg, #1a2744 0%, #15213b 100%); border-color: #2a3d66; border-left-color: #d6334f; color: var(--text); }
+:root[data-theme='dark'] .ann-card h3, :root[data-theme='dark'] .ann-card strong { color: var(--text); }
+:root[data-theme='dark'] .ann-card p, :root[data-theme='dark'] .ann-card span { color: var(--text-soft, #b6c2da); }
+:root[data-theme='dark'] .role-badge--student { background: #243556; color: #d7e2f7; }
+:root[data-theme='dark'] .role-badge--academic { background: #3b3010; color: #f0cf7a; }
+:root[data-theme='dark'] .brand-lockup__bottom { color: #e8eefc; }
+:root[data-theme='dark'] .brand-lockup__top { color: #ff8da1; }
+:root[data-theme='dark'] .pos-tag, :root[data-theme='dark'] .user-badge { background: #243556; color: #cfe0ff; }
+:root[data-theme='dark'] .cal__day { background: var(--surface); }
+:root[data-theme='dark'] .qr-box img { background: #fff; }
+:root[data-theme='dark'] { --logo-ink: #e8eefc; --logo-top: #ff8da1; }
+:root[data-theme='dark'] .bottom-nav { background: rgba(14, 24, 44, 0.96); border-top-color: #243556; }
+:root[data-theme='dark'] .bottom-nav__item { color: #8fa3c7; }
+:root[data-theme='dark'] .bottom-nav__item.is-active, :root[data-theme='dark'] .bottom-nav__item--primary { color: #fff; }
+:root[data-theme='dark'] .bottom-nav__item--primary svg { background: #b3263c; }
+
+/* ---- Okunabilirlik düzeltmeleri (koyu tema) ---- */
+:root[data-theme='dark'] input::placeholder, :root[data-theme='dark'] textarea::placeholder { color: #9fb0cc !important; -webkit-text-fill-color: #9fb0cc !important; }
+:root[data-theme='dark'] .avatar__fallback { color: #fff; background-color: #2f4a82; }
+:root[data-theme='dark'] .post-card__status.is-recruiting { background: #0f7a55; color: #fff; }
+:root[data-theme='dark'] .post-card__status:not(.is-recruiting) { background: rgba(21, 34, 59, 0.92); color: var(--text); }
+:root[data-theme='dark'] .btn--primary:disabled { background: #3d4f72; color: #dbe5f7; opacity: 1; }
+:root[data-theme='dark'] .comments__send:disabled { opacity: .7; }
+:root[data-theme='dark'] .link-btn { color: #ffb0bd; }
+:root[data-theme='dark'] .link-btn--muted { color: var(--muted); }
+:root[data-theme='dark'] .field__control input::placeholder { color: #9fb0cc; }

@@ -1,0 +1,18 @@
+node_modules
+dist
+.env
+.netlify
+
+# Playwright ekran görüntüleri (geçici)
+.ekran-testleri
+
+# Gizli bilgiler / imzalama dosyaları (asla commit edilmez)
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pem
+*.mobileprovision
+.expo
+mobile/.expo

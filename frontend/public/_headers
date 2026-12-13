@@ -1,0 +1,4 @@
+# Yalnızca yayınlanan sitede geçerli güvenlik politikası (geliştirme sunucusunu etkilemez).
+# Yeni bir dış adres (görsel, video, API) kullanılırsa buraya da eklenmeli.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.supabase.co https://www.fsm.edu.tr https://i.ytimg.com https://images.unsplash.com https://api.dicebear.com https://*.mzstatic.com; media-src 'self' blob: https://*.supabase.co https://*.itunes.apple.com https://*.mzstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://itunes.apple.com https://api.dicebear.com https://nominatim.openstreetmap.org; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
